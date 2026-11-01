@@ -1,0 +1,1379 @@
+JENSEN MATH — MHF4U ADVANCED FUNCTIONS
+DETAILED TEACHER SCRIPT
+RATIONAL INEQUALITIES, ASYMPTOTES AND KEY FEATURES OF RATIONAL FUNCTIONS
+
+Prepared to accompany:
+MHF4U_Todays_Interactive_Lesson.html
+
+Purpose
+This is a teacher-facing speaking and teaching guide for the 35-slide interactive lesson. It gives suggested words to say, questions to ask, expected student responses, board work, explanations, common errors and complete worked solutions for Questions 63–70, 15–19 and 25(a–d).
+
+Teaching note
+The question numbers and expressions below follow the photographed exercise pages supplied for this lesson. For Questions 67 and 68, the non-rational real roots are given as calculator approximations. Keep sufficient decimal places so that the two close critical values in Question 68 are not confused.
+
+============================================================
+BEFORE CLASS
+============================================================
+
+Have ready:
+- The interactive HTML presentation opened in Chrome or Edge.
+- A whiteboard or digital board for algebra and sign charts.
+- A graphing calculator or equivalent graphing tool for Questions 67 and 68.
+- A way for students to write interval notation.
+
+Suggested lesson length: about 90 minutes.
+- Part 1: Rational inequalities, Questions 63–70 — about 35 minutes.
+- Part 2: Horizontal and oblique asymptotes, Questions 15–19 — about 30 minutes.
+- Part 3: Key features and graph sketching, Question 25(a–d) — about 25 minutes.
+
+The timings are flexible. If students need more time for sign charts or polynomial division, reduce the number of student responses rather than skipping the explanation of domain restrictions.
+
+GENERAL OPENING — SLIDE 1
+-------------------------
+
+Say:
+“Today we are working with rational expressions and rational functions. There are three connected tasks. First, we will solve rational inequalities. Second, we will identify horizontal and oblique asymptotes. Third, we will use the features of rational functions to understand and sketch their graphs.
+
+The important thing today is not to copy an answer. I want you to know why each step is allowed, where the critical values come from, and how to decide which values belong in the final answer.
+
+We will work through every question shown: Questions 63 to 70, Questions 15 to 19, and Question 25 parts a to d. I will pause at each stage so that you can predict the next step before we reveal it.”
+
+Ask:
+“What is the main difference between solving an equation and solving an inequality?”
+
+Expected answer:
+“An equation asks for values that make two sides equal. An inequality asks for all values or intervals where one side is greater or less than the other.”
+
+Say:
+“Exactly. With rational inequalities, we usually cannot just solve the numerator and stop. We need to examine the sign of the whole fraction.”
+
+SLIDE 2 — LEARNING GOALS
+-----------------------
+
+Say:
+“By the end, you should be able to do five things:
+1. Turn a rational inequality into one fraction.
+2. Find critical values and use a sign chart.
+3. Exclude values that make the original denominator zero.
+4. Identify horizontal and oblique asymptotes by comparing degrees and using division.
+5. Analyse a rational function and describe its graph.”
+
+Ask:
+“Which of these ideas do you think will be most important when sketching a rational function?”
+
+Expected answer:
+“Domain restrictions, intercepts and asymptotes.”
+
+Emphasise:
+“Those features tell us where the graph can exist, where it crosses the axes, and what it approaches.”
+
+SLIDE 3 — METHOD FOR RATIONAL INEQUALITIES
+------------------------------------------
+
+Say:
+“A rational inequality contains a fraction with a variable in its numerator or denominator. The sign of a fraction depends on the signs of both the numerator and denominator.
+
+We will use the same process every time.”
+
+Write on the board:
+1. Move all terms to one side.
+2. Combine into one fraction.
+3. Factor where possible.
+4. Find numerator zeros and denominator zeros.
+5. Make a sign chart.
+6. Select the intervals that satisfy the inequality.
+7. Write the solution in interval notation.
+
+Explain:
+“The numerator zeros are places where the fraction can equal zero. The denominator zeros are places where the expression is undefined. Both are critical values because the sign can change at either one.”
+
+Important distinction:
+- A numerator zero may be included when the inequality is ≤ or ≥.
+- A numerator zero is excluded when the inequality is < or >.
+- A denominator zero is always excluded, regardless of the inequality symbol.
+
+Say:
+“Do not multiply both sides by a denominator containing x unless you know whether that denominator is positive or negative. If you multiply by a negative quantity, the inequality sign must reverse. Since the sign may vary with x, a sign chart is the safer method.”
+
+SLIDE 4 — QUICK SIGN-CHART EXAMPLE
+----------------------------------
+
+Example:
+(x − 2)/(x + 1) > 0
+
+Say:
+“Before we begin the assigned questions, let us practise the sign-chart method on a short example.”
+
+Step 1: Identify critical values.
+- Numerator zero: x − 2 = 0, so x = 2.
+- Denominator zero: x + 1 = 0, so x = −1.
+
+Step 2: Put them in order:
+−∞, −1, 2, +∞.
+
+This creates three intervals:
+(-∞, -1), (-1, 2), (2, ∞).
+
+Step 3: Test one value in each interval.
+- For x = −2: (-4)/(-1) is positive.
+- For x = 0: (-2)/(1) is negative.
+- For x = 3: (1)/(4) is positive.
+
+Step 4: Select the positive intervals because the inequality is > 0.
+The solution is:
+(-∞, -1) ∪ (2, ∞).
+
+Explain endpoints:
+“x = −1 is not allowed because the denominator is zero. x = 2 makes the fraction zero, but the inequality is strictly greater than zero, so 2 is not included.”
+
+Ask:
+“If the inequality were ≥ 0 instead, what would change?”
+Expected answer:
+“x = 2 would be included, but x = −1 would still be excluded.”
+
+============================================================
+PART 1 — RATIONAL INEQUALITIES
+QUESTIONS 63–70
+============================================================
+
+QUESTION 63
+-----------
+
+Given:
+(x − 3)/(x + 3) ≤ 5
+
+Say:
+“First, we move 5 to the left. The goal is to have zero on the right and one rational expression on the left.”
+
+Step 1:
+(x − 3)/(x + 3) − 5 ≤ 0
+
+Step 2: Use a common denominator.
+[(x − 3) − 5(x + 3)]/(x + 3) ≤ 0
+
+Expand the numerator:
+x − 3 − 5x − 15 = −4x − 18
+
+So:
+(-4x − 18)/(x + 3) ≤ 0
+
+Factor:
+-2(2x + 9)/(x + 3) ≤ 0
+
+Step 3: Critical values.
+Numerator zero:
+2x + 9 = 0
+x = −9/2
+
+Denominator zero:
+x + 3 = 0
+x = −3
+
+Put them in order:
+−∞, −9/2, −3, +∞.
+
+Step 4: Sign analysis.
+The constant factor −2 is negative.
+- On (-∞, -9/2), the whole expression is negative? Test x = −5:
+  -2(−1)/(−2) = -1, which is negative.
+- On (-9/2, -3), test x = −4:
+  -2(1)/(−1) = 2, which is positive.
+- On (-3, ∞), test x = 0:
+  -2(9)/(3) = -6, which is negative.
+
+Therefore the expression is ≤ 0 on:
+(-∞, -9/2] and (-3, ∞).
+
+Final answer:
+(-∞, -9/2] ∪ (-3, ∞)
+
+Say:
+“We include −9/2 because it makes the numerator zero and equality is allowed. We exclude −3 because it makes the denominator zero.”
+
+Ask:
+“Why is the interval starting at −3 open?”
+Expected answer:
+“Because the original expression is undefined at x = −3.”
+
+Common error:
+Including −3 because the sign chart appears to select the interval to its right. Remind students that denominator zeros are never included.
+
+QUESTION 64
+-----------
+
+Given:
+(2x + 1)/(x − 4) > 3
+
+Say:
+“Again, bring everything to one side and combine into one fraction.”
+
+Step 1:
+(2x + 1)/(x − 4) − 3 > 0
+
+Step 2:
+[(2x + 1) − 3(x − 4)]/(x − 4) > 0
+
+Expand:
+2x + 1 − 3x + 12 = 13 − x
+
+So:
+(13 − x)/(x − 4) > 0
+
+Equivalently:
+-(x − 13)/(x − 4) > 0
+
+Step 3: Critical values.
+- Numerator zero: x = 13.
+- Denominator zero: x = 4.
+
+Intervals:
+(-∞, 4), (4, 13), (13, ∞).
+
+Step 4: Test signs.
+- x = 0: 13/(-4), negative.
+- x = 5: 8/1, positive.
+- x = 14: (-1)/10, negative.
+
+The expression is positive only on (4, 13).
+
+Final answer:
+(4, 13)
+
+Say:
+“Neither endpoint is included. At x = 4, the denominator is zero. At x = 13, the expression equals zero, but the question asks for strictly greater than zero.”
+
+QUESTION 65
+-----------
+
+Given:
+2/(x + 3) ≥ 1/(x − 1)
+
+Say:
+“This question has a fraction on each side. We still move everything to one side and make one fraction.”
+
+Step 1:
+2/(x + 3) − 1/(x − 1) ≥ 0
+
+Step 2: Common denominator:
+[2(x − 1) − (x + 3)]/[(x + 3)(x − 1)] ≥ 0
+
+Simplify numerator:
+2x − 2 − x − 3 = x − 5
+
+So:
+(x − 5)/[(x + 3)(x − 1)] ≥ 0
+
+Step 3: Critical values.
+- x = −3: denominator zero.
+- x = 1: denominator zero.
+- x = 5: numerator zero.
+
+Intervals:
+(-∞, -3), (-3, 1), (1, 5), (5, ∞).
+
+Step 4: Sign test.
+- x = −4: numerator negative; both denominator factors negative, product positive; fraction negative.
+- x = 0: numerator negative; denominator (positive? 3 × −1 = −3), so fraction positive.
+- x = 2: numerator negative; denominator (5 × 1) positive; fraction negative.
+- x = 6: numerator positive; denominator positive; fraction positive.
+
+Select non-negative intervals:
+(-3, 1) and [5, ∞).
+
+Final answer:
+(-3, 1) ∪ [5, ∞)
+
+Say:
+“Notice that x = 5 is included because it makes the numerator zero and the symbol is ≥. The values −3 and 1 are excluded because the denominator is zero.”
+
+QUESTION 66
+-----------
+
+Given:
+1/(x − 1) < −1/(x + 2)
+
+Say:
+“Move the right-hand fraction to the left. Be careful with the negative sign.”
+
+Step 1:
+1/(x − 1) + 1/(x + 2) < 0
+
+Step 2: Common denominator:
+[(x + 2) + (x − 1)]/[(x − 1)(x + 2)] < 0
+
+Simplify numerator:
+x + 2 + x − 1 = 2x + 1
+
+So:
+(2x + 1)/[(x − 1)(x + 2)] < 0
+
+Step 3: Critical values.
+- x = −2: undefined.
+- x = 1: undefined.
+- 2x + 1 = 0 gives x = −1/2.
+
+Intervals:
+(-∞, -2), (-2, -1/2), (-1/2, 1), (1, ∞).
+
+Step 4: Test signs.
+- x = −3: numerator negative; denominator positive; fraction negative.
+- x = −1: numerator negative; denominator negative; fraction positive.
+- x = 0: numerator positive; denominator negative; fraction negative.
+- x = 2: numerator positive; denominator positive; fraction positive.
+
+Select negative intervals:
+(-∞, -2) ∪ (-1/2, 1).
+
+Final answer:
+(-∞, -2) ∪ (-1/2, 1)
+
+Say:
+“Every endpoint is excluded. The two denominator values are undefined, and −1/2 gives zero, which does not satisfy a strict less-than-zero inequality.”
+
+QUESTION 67
+-----------
+
+Given:
+(x³ − 3x² + 5x − 29)/(x² − 7) > 3
+
+Teacher preparation:
+This question has a cubic numerator after combining, and its real zero is not a simple rational number. Use a graphing calculator or numerical solver to estimate the zero. The approximate real zero is 5.344537.
+
+Say:
+“This is the same method as the earlier questions, but the numerator is a cubic. We should not expect every critical value to be an integer or a simple fraction.”
+
+Step 1: Move 3 to the left.
+(x³ − 3x² + 5x − 29)/(x² − 7) − 3 > 0
+
+Step 2: Common denominator:
+[x³ − 3x² + 5x − 29 − 3(x² − 7)]/(x² − 7) > 0
+
+Expand and combine:
+x³ − 3x² + 5x − 29 − 3x² + 21
+= x³ − 6x² + 5x − 8
+
+Therefore:
+(x³ − 6x² + 5x − 8)/(x² − 7) > 0
+
+Step 3: Denominator critical values.
+x² − 7 = 0
+x = ±√7
+Approximately:
+x ≈ −2.64575 and x ≈ 2.64575.
+
+Step 4: Numerator critical value.
+Solve:
+x³ − 6x² + 5x − 8 = 0.
+
+There is one real root:
+x ≈ 5.344537.
+
+Explain:
+“This cubic does not factor into simple integer factors. A graphing calculator or numerical root finder is appropriate here. We use the approximate root to divide the number line.”
+
+Step 5: Order the critical values:
+−√7, √7, 5.344537.
+
+Step 6: Determine signs.
+The cubic numerator is negative to the left of its one real root and positive to the right.
+The denominator x² − 7:
+- positive for x < −√7,
+- negative for −√7 < x < √7,
+- positive for x > √7.
+
+Combine:
+- (-∞, -√7): negative / positive = negative.
+- (-√7, √7): negative / negative = positive.
+- (√7, 5.344537): negative / positive = negative.
+- (5.344537, ∞): positive / positive = positive.
+
+The inequality is > 0, so select:
+(-√7, √7) ∪ (5.344537…, ∞).
+
+Final answer:
+(-√7, √7) ∪ (5.344537…, ∞)
+
+Say:
+“The cubic root is not included because the inequality is strict. The two values ±√7 are not included because they make the denominator zero.”
+
+Check for understanding:
+“Why do we have two separate solution intervals?”
+Expected answer:
+“Because the rational expression is positive on two different parts of the number line.”
+
+QUESTION 68
+-----------
+
+Given:
+(x⁴ − 3x³ + 2x² + 2)/(x⁵ − 2) ≥ 15
+
+Teacher preparation:
+This question produces two close positive critical values:
+- ⁵√2 ≈ 1.148698
+- α ≈ 1.162283, the real root of 15x⁵ − x⁴ + 3x³ − 2x² − 32 = 0.
+Do not round both to 1.15; the interval is narrow.
+
+Say:
+“This is the most numerically demanding inequality in this group. We will still use the same process. The method has not changed; only the polynomial degree has increased.”
+
+Step 1: Move 15 to the left.
+(x⁴ − 3x³ + 2x² + 2)/(x⁵ − 2) − 15 ≥ 0
+
+Step 2: Common denominator:
+[x⁴ − 3x³ + 2x² + 2 − 15(x⁵ − 2)]/(x⁵ − 2) ≥ 0
+
+Expand:
+x⁴ − 3x³ + 2x² + 2 − 15x⁵ + 30
+= −15x⁵ + x⁴ − 3x³ + 2x² + 32
+
+Thus:
+(-15x⁵ + x⁴ − 3x³ + 2x² + 32)/(x⁵ − 2) ≥ 0
+
+Equivalently:
+-(15x⁵ − x⁴ + 3x³ − 2x² − 32)/(x⁵ − 2) ≥ 0
+
+Step 3: Denominator zero.
+x⁵ − 2 = 0
+x = ⁵√2 ≈ 1.148698.
+
+This value is excluded.
+
+Step 4: Numerator zero.
+Solve:
+15x⁵ − x⁴ + 3x³ − 2x² − 32 = 0.
+
+The only real root is approximately:
+α ≈ 1.162283.
+
+The numerator of the combined fraction is the negative of this polynomial. Its sign is positive before α and negative after α. The denominator x⁵ − 2 is negative before ⁵√2 and positive after ⁵√2.
+
+Step 5: Sign analysis.
+- For x < ⁵√2: numerator positive, denominator negative, fraction negative.
+- For ⁵√2 < x < α: numerator positive, denominator positive, fraction positive.
+- For x > α: numerator negative, denominator positive, fraction negative.
+
+The inequality is ≥ 0, so the solution is:
+(⁵√2, α].
+
+Numerical form:
+(1.148698…, 1.162283…]
+
+Final answer:
+(⁵√2, 1.162283…]
+
+Say:
+“The left endpoint is excluded because the original denominator is zero there. The right endpoint is included because it makes the combined numerator zero and the inequality allows equality.”
+
+Emphasise:
+“The interval is narrow, but it is real. Use enough decimal places to keep the two endpoints separate.”
+
+QUESTION 69
+-----------
+
+Given:
+(2x² + 6x − 8)/(2x² + 5x − 3) < 1
+
+Say:
+“This question contains a hidden step: the right-hand side is 1. We must subtract 1 and simplify before making the sign chart.”
+
+Step 1:
+(2x² + 6x − 8)/(2x² + 5x − 3) − 1 < 0
+
+Step 2: Common denominator:
+[(2x² + 6x − 8) − (2x² + 5x − 3)]/(2x² + 5x − 3) < 0
+
+Simplify numerator:
+2x² + 6x − 8 − 2x² − 5x + 3
+= x − 5
+
+So:
+(x − 5)/(2x² + 5x − 3) < 0
+
+Step 3: Factor denominator:
+2x² + 5x − 3 = (2x − 1)(x + 3)
+
+Therefore:
+(x − 5)/[(2x − 1)(x + 3)] < 0
+
+Step 4: Critical values.
+- x = −3: undefined.
+- x = 1/2: undefined.
+- x = 5: numerator zero.
+
+Step 5: Sign test.
+Intervals:
+(-∞, -3), (-3, 1/2), (1/2, 5), (5, ∞).
+
+Test:
+- x = −4: fraction negative.
+- x = 0: fraction positive.
+- x = 1: fraction negative.
+- x = 6: fraction positive.
+
+Select negative intervals:
+(-∞, -3) ∪ (1/2, 5).
+
+Final answer:
+(-∞, -3) ∪ (1/2, 5)
+
+Explain the “hidden behaviour” note:
+“The original numerator factors as 2(x + 4)(x − 1), but after subtracting 1, the x² terms cancel and the numerator becomes x − 5. The critical values for the inequality come from the simplified difference, together with the original denominator restrictions.”
+
+Common error:
+Students may solve the original numerator equal to zero and use −4 and 1 as critical values. Those are zeros of the original rational function, not the zeros of the expression after subtracting 1. For this inequality, the correct numerator critical value is 5.
+
+QUESTION 70
+-----------
+
+Given:
+1/(x² + x − 6) + (x − 2)/(x + 3) > (x + 3)/(x − 2)
+
+Say:
+“This is a longer expression, but we do not need a new method. First factor the quadratic denominator. Then bring every term to one side and combine carefully.”
+
+Step 1: Factor:
+x² + x − 6 = (x + 3)(x − 2)
+
+Original domain restrictions:
+x ≠ −3 and x ≠ 2.
+
+Step 2: Move all terms to the left:
+1/[(x + 3)(x − 2)] + (x − 2)/(x + 3) − (x + 3)/(x − 2) > 0
+
+Step 3: Use common denominator:
+(x + 3)(x − 2)
+
+The combined numerator is:
+1 + (x − 2)² − (x + 3)²
+
+Expand:
+1 + (x² − 4x + 4) − (x² + 6x + 9)
+
+Simplify:
+1 + x² − 4x + 4 − x² − 6x − 9
+= −10x − 4
+= −2(5x + 2)
+
+Therefore:
+-2(5x + 2)/[(x + 3)(x − 2)] > 0
+
+Step 4: Critical values.
+- x = −3: undefined.
+- x = 2: undefined.
+- 5x + 2 = 0 gives x = −2/5.
+
+Step 5: Sign analysis.
+- x = −4: numerator factor −2(−18) is positive; denominator (−1)(−6) is positive; fraction positive.
+- x = −1: numerator factor −2(−3) is positive; denominator (2)(−3) is negative; fraction negative.
+- x = 0: numerator is −4; denominator is −6; fraction positive.
+- x = 3: numerator negative; denominator positive; fraction negative.
+
+Select positive intervals:
+(-∞, -3) ∪ (-2/5, 2).
+
+Final answer:
+(-∞, -3) ∪ (-2/5, 2)
+
+Say:
+“Both −3 and 2 are excluded because they were not in the original domain. The value −2/5 is excluded because the inequality is strictly greater than zero.”
+
+PART 1 REVIEW
+-------------
+
+Ask these questions before moving on:
+
+1. What are the two kinds of critical values?
+Expected: Numerator zeros and denominator zeros.
+
+2. Which kind can never be included?
+Expected: Denominator zeros.
+
+3. When can a numerator zero be included?
+Expected: For ≤ or ≥.
+
+4. Why do we test intervals?
+Expected: Because the sign of the rational expression is constant within each interval unless we cross a critical value.
+
+5. What is the most important safety rule when solving rational inequalities?
+Expected: Do not multiply by an expression of unknown sign without considering whether it is positive or negative.
+
+============================================================
+PART 2 — HORIZONTAL AND OBLIQUE ASYMPTOTES
+QUESTIONS 15–19
+============================================================
+
+INTRODUCTION TO ASYMPTOTES
+--------------------------
+
+Say:
+“An asymptote is a line that the graph approaches as x moves toward a particular value or becomes very large in magnitude. Today we focus on horizontal and oblique asymptotes, which describe end behaviour.”
+
+Explain the degree rule:
+- If numerator degree is less than denominator degree, horizontal asymptote is y = 0.
+- If the degrees are equal, horizontal asymptote is the ratio of leading coefficients.
+- If numerator degree is exactly one greater, the graph has an oblique or slant asymptote.
+- If numerator degree is two or more greater, the end behaviour follows a higher-degree polynomial; it is neither horizontal nor oblique.
+
+Say:
+“Compare degrees only after simplifying any common factors. The rule describes the function’s end behaviour.”
+
+QUESTION 15 — CLASSIFY EACH FUNCTION
+------------------------------------
+
+15(a) y = 5x/(x + 6)
+
+Numerator degree = 1.
+Denominator degree = 1.
+Degrees are equal.
+
+Horizontal asymptote is ratio of leading coefficients:
+y = 5/1 = 5.
+
+Answer:
+Horizontal asymptote: y = 5.
+
+Say:
+“When the degrees are equal, compare the leading coefficients. Here they are 5 and 1, so the graph approaches y = 5.”
+
+15(b) y = x²/(x + 6)
+
+Numerator degree = 2.
+Denominator degree = 1.
+Numerator degree is one greater.
+
+Answer:
+Oblique asymptote.
+
+Say:
+“We know the type from the degree comparison, but we still need division to find the equation. We will do that in Question 16.”
+
+15(c) y = (x² + 2)/x
+
+Numerator degree = 2.
+Denominator degree = 1.
+Numerator degree is one greater.
+
+Answer:
+Oblique asymptote.
+
+15(d) y = x³/(2x⁴ + 5)
+
+Numerator degree = 3.
+Denominator degree = 4.
+Numerator degree is smaller.
+
+Answer:
+Horizontal asymptote y = 0.
+
+Ask:
+“Which of these four functions has an oblique asymptote?”
+Expected:
+“15(b) and 15(c).”
+
+QUESTION 16 — EQUATIONS OF THE ASYMPTOTES
+-----------------------------------------
+
+Question 16 refers to the functions in Question 15.
+
+16(a):
+y = 5x/(x + 6)
+
+Horizontal asymptote:
+y = 5.
+
+16(b):
+y = x²/(x + 6)
+
+Perform division:
+x² ÷ (x + 6).
+
+First quotient term: x.
+Multiply: x(x + 6) = x² + 6x.
+Subtract from x² + 0x:
+-6x.
+Next quotient term: −6.
+Multiply: −6(x + 6) = −6x − 36.
+Subtract:
+36.
+
+Therefore:
+x²/(x + 6) = x − 6 + 36/(x + 6).
+
+As x approaches positive or negative infinity, 36/(x + 6) approaches 0.
+
+Oblique asymptote:
+y = x − 6.
+
+16(c):
+y = (x² + 2)/x
+
+Divide each term by x:
+y = x + 2/x.
+
+As x becomes very large in magnitude, 2/x approaches 0.
+
+Oblique asymptote:
+y = x.
+
+16(d):
+y = x³/(2x⁴ + 5)
+
+The denominator degree is greater than the numerator degree.
+
+Horizontal asymptote:
+y = 0.
+
+Say:
+“Question 15 asked us to identify the type. Question 16 asks us to state the actual line. For an oblique asymptote, we need the quotient from division.”
+
+QUESTION 17 — FIND EACH OBLIQUE ASYMPTOTE
+-----------------------------------------
+
+Explain the division principle:
+“When we divide a polynomial by another polynomial, we can rewrite the rational function as quotient plus remainder divided by divisor. If the remainder term approaches zero as x becomes very large, the quotient gives the asymptote.”
+
+General form:
+f(x)/g(x) = Q(x) + R(x)/g(x).
+
+If Q(x) = ax + b and R(x)/g(x) approaches zero, the oblique asymptote is:
+y = ax + b.
+
+17(a):
+y = x³/(x² + 2)
+
+Divide:
+x³ ÷ x² = x.
+
+Multiply:
+x(x² + 2) = x³ + 2x.
+
+Subtract:
+x³ + 0x² + 0x − (x³ + 2x) = −2x.
+
+Therefore:
+x³/(x² + 2) = x − 2x/(x² + 2).
+
+The remainder term approaches zero as x approaches ±∞.
+
+Answer:
+y = x.
+
+17(b):
+y = (x² − 5)/(x − 1)
+
+Divide:
+x² ÷ x = x.
+
+Multiply:
+x(x − 1) = x² − x.
+
+Subtract from x² + 0x − 5:
+x − 5.
+
+Next:
+x ÷ x = 1.
+
+Multiply:
+1(x − 1) = x − 1.
+
+Subtract:
+(x − 5) − (x − 1) = −4.
+
+Therefore:
+(x² − 5)/(x − 1) = x + 1 − 4/(x − 1).
+
+The remainder term approaches zero.
+
+Answer:
+y = x + 1.
+
+17(c):
+y = (4x² + 2x + 1)/x
+
+Divide each term by x:
+y = 4x + 2 + 1/x.
+
+The remainder term 1/x approaches zero.
+
+Answer:
+y = 4x + 2.
+
+17(d):
+y = 3x²/(5x + 1)
+
+First quotient term:
+3x² ÷ 5x = (3/5)x.
+
+Multiply:
+(5x + 1)(3x/5) = 3x² + (3/5)x.
+
+Subtract:
+−(3/5)x.
+
+Next quotient term:
+[−(3/5)x] ÷ 5x = −3/25.
+
+Multiply:
+(5x + 1)(−3/25) = −(3/5)x − 3/25.
+
+Subtract:
+3/25.
+
+Therefore:
+3x²/(5x + 1)
+= (3/5)x − 3/25 + (3/25)/(5x + 1).
+
+The remainder term approaches zero.
+
+Answer:
+y = (3/5)x − 3/25.
+
+Ask after the four examples:
+“What part of the division result becomes the asymptote?”
+Expected:
+“The quotient, provided the remainder divided by the denominator approaches zero.”
+
+QUESTION 18 — PREDICT THE SLOPE
+-------------------------------
+
+Say:
+“When the numerator degree is exactly one greater than the denominator degree, the quotient is linear. Its x coefficient is the slope of the oblique asymptote. We can predict that coefficient by dividing the leading terms.”
+
+18(a):
+y = 5x²/(x + 4)
+
+Leading terms:
+5x² ÷ x = 5x.
+
+Slope = 5.
+
+Full division:
+5x²/(x + 4) = 5x − 20 + 80/(x + 4).
+
+Oblique asymptote:
+y = 5x − 20.
+
+18(b):
+y = 6x²/(5x + 1)
+
+Leading terms:
+6x² ÷ 5x = (6/5)x.
+
+Slope = 6/5.
+
+Full division:
+6x²/(5x + 1)
+= (6/5)x − 6/25 + (6/25)/(5x + 1).
+
+Oblique asymptote:
+y = (6/5)x − 6/25.
+
+18(c):
+y = (12x² + 3)/(2x)
+
+Leading terms:
+12x² ÷ 2x = 6x.
+
+Slope = 6.
+
+Rewrite:
+y = 6x + 3/(2x).
+
+Oblique asymptote:
+y = 6x.
+
+Emphasise:
+“Leading terms give the slope quickly. To find the vertical shift or y-intercept of the oblique line, complete the division.”
+
+QUESTION 19 — GENERAL FORM
+--------------------------
+
+Given:
+y = ax + b + c/g(x)
+
+Say:
+“This question asks why the quotient line is an asymptote. The key is the last term.”
+
+As x becomes very large in magnitude, g(x) becomes large in magnitude, so:
+c/g(x) approaches 0.
+
+Therefore:
+y − (ax + b) approaches 0.
+
+This means the vertical difference between the function and the line becomes smaller and smaller.
+
+Answer:
+The oblique asymptote is:
+y = ax + b.
+
+Explain:
+“An asymptote is not necessarily a line the graph can never cross. It describes a line the graph approaches. A rational graph may cross an oblique or horizontal asymptote at some finite x-value.”
+
+PART 2 REVIEW
+-------------
+
+Ask:
+1. Equal degrees: what is the horizontal asymptote?
+Expected: Ratio of leading coefficients.
+
+2. Numerator degree lower: what is the horizontal asymptote?
+Expected: y = 0.
+
+3. Numerator degree exactly one greater: what type?
+Expected: Oblique.
+
+4. What does polynomial division give?
+Expected: Quotient plus remainder over divisor; the quotient gives the asymptote when the remainder term approaches zero.
+
+5. Can a graph cross an asymptote?
+Expected: Yes. An asymptote describes limiting behaviour; it is not automatically a barrier.
+
+============================================================
+PART 3 — KEY FEATURES OF RATIONAL FUNCTIONS
+QUESTION 25(a–d)
+============================================================
+
+INTRODUCTION
+------------
+
+Say:
+“We now combine what we know. To sketch a rational function accurately, we need to identify its important features before drawing the curve.”
+
+Write the checklist:
+1. Domain.
+2. Factor numerator and denominator.
+3. Holes.
+4. x-intercepts.
+5. y-intercept.
+6. Vertical asymptotes.
+7. Horizontal or oblique asymptotes.
+8. Range, where it can be determined.
+9. Behaviour near vertical asymptotes and at the ends.
+
+Explain:
+“A denominator zero is a restriction in the domain. If the corresponding factor cancels with the numerator, the graph has a hole. If it does not cancel, the graph has a vertical asymptote.”
+
+QUESTION 25(a)
+-------------
+
+Function:
+y = 1/(x + 3)
+
+1. Domain:
+The denominator cannot equal zero.
+x + 3 ≠ 0.
+x ≠ −3.
+
+Domain:
+All real numbers except −3.
+
+2. x-intercept:
+An x-intercept occurs when y = 0.
+The numerator is 1, which never equals zero.
+Therefore there is no x-intercept.
+
+3. y-intercept:
+Set x = 0:
+y = 1/(0 + 3) = 1/3.
+The y-intercept is (0, 1/3).
+
+4. Vertical asymptote:
+x = −3.
+
+5. Horizontal asymptote:
+The numerator degree is 0 and denominator degree is 1.
+The denominator degree is greater, so y = 0.
+
+6. Range:
+The numerator is never zero, so y can never equal zero.
+Every other real y-value is possible.
+Range: all real y except 0.
+
+7. Graph behaviour:
+- For x > −3, denominator is positive, so y is positive.
+- For x < −3, denominator is negative, so y is negative.
+- As x approaches −3 from the left, y decreases without bound.
+- As x approaches −3 from the right, y increases without bound.
+- As x approaches ±∞, y approaches 0.
+
+Say:
+“This is the reciprocal graph shifted three units left. The vertical asymptote moves from x = 0 to x = −3.”
+
+QUESTION 25(b)
+-------------
+
+Function:
+y = x²/(x² + 2)
+
+1. Domain:
+x² + 2 is always positive for real x.
+There is no real denominator zero.
+Domain: all real numbers.
+
+2. x-intercept:
+Set numerator equal to zero:
+x² = 0.
+x = 0.
+The x-intercept is (0, 0).
+
+3. y-intercept:
+Set x = 0:
+y = 0/(0 + 2) = 0.
+The y-intercept is also (0, 0).
+
+4. Vertical asymptotes:
+There are none because x² + 2 never equals zero for real x.
+
+5. Horizontal asymptote:
+The numerator and denominator both have degree 2.
+Ratio of leading coefficients = 1/1 = 1.
+Horizontal asymptote:
+y = 1.
+
+6. Range:
+Rewrite:
+y = x²/(x² + 2).
+
+Since x² ≥ 0 and x² + 2 is greater than x², the fraction is at least 0 and always less than 1.
+At x = 0, y = 0 is attained.
+The value 1 is approached but never attained.
+
+Range:
+0 ≤ y < 1.
+
+7. Symmetry:
+Replacing x with −x gives the same function:
+(-x)²/[(-x)² + 2] = x²/(x² + 2).
+Therefore the graph is even and symmetric about the y-axis.
+
+8. Behaviour:
+The graph touches the x-axis at the origin and rises toward y = 1 from below on both sides.
+
+Say:
+“Notice that the horizontal asymptote is y = 1, not y = 0, because the degrees are equal and the leading coefficients are both 1.”
+
+QUESTION 25(c)
+-------------
+
+Function:
+y = (x − 3)/(x² − x − 6)
+
+1. Factor the denominator:
+x² − x − 6 = (x − 3)(x + 2).
+
+So:
+y = (x − 3)/[(x − 3)(x + 2)].
+
+For x ≠ 3, cancel the common factor:
+y = 1/(x + 2).
+
+Important:
+The original function still excludes x = 3 and x = −2.
+Cancellation does not put x = 3 back into the domain.
+
+2. Domain:
+x ≠ −2 and x ≠ 3.
+
+3. Hole:
+The cancelled factor x − 3 creates a hole.
+Use the simplified function to find its y-coordinate:
+y = 1/(3 + 2) = 1/5.
+Hole at:
+(3, 1/5).
+
+4. x-intercept:
+The simplified numerator is 1, so it never equals zero.
+There is no x-intercept.
+The original numerator zero x = 3 is not an intercept because the original function is undefined there.
+
+5. y-intercept:
+Set x = 0:
+y = 1/(0 + 2) = 1/2.
+Point: (0, 1/2).
+
+6. Vertical asymptote:
+The remaining denominator factor is x + 2.
+Vertical asymptote:
+x = −2.
+
+7. Horizontal asymptote:
+The simplified function is 1/(x + 2), so the horizontal asymptote is:
+y = 0.
+
+8. Range:
+The simplified reciprocal function cannot equal zero.
+The hole removes y = 1/5 as well.
+Range: all real y except 0 and 1/5.
+
+Say:
+“This is a very important distinction. A factor that cancels creates a hole, not a vertical asymptote. The x-value remains excluded from the original domain.”
+
+Ask:
+“Why is x = 3 not an x-intercept?”
+Expected:
+“Because the original function is undefined at x = 3. It is a hole, not a point on the graph.”
+
+QUESTION 25(d)
+-------------
+
+Function:
+y = (x² − 2)/(x + 1)
+
+1. Domain:
+x + 1 ≠ 0.
+x ≠ −1.
+
+2. x-intercepts:
+Set numerator equal to zero:
+x² − 2 = 0.
+x² = 2.
+x = ±√2.
+
+x-intercepts:
+(-√2, 0) and (√2, 0).
+
+3. y-intercept:
+Set x = 0:
+y = (0 − 2)/(0 + 1) = −2.
+y-intercept: (0, −2).
+
+4. Vertical asymptote:
+x = −1.
+There is no common factor to cancel.
+
+5. Oblique asymptote:
+Divide x² − 2 by x + 1.
+
+First term:
+x² ÷ x = x.
+Multiply:
+x(x + 1) = x² + x.
+Subtract:
+−x − 2.
+
+Next term:
+−x ÷ x = −1.
+Multiply:
+−1(x + 1) = −x − 1.
+Subtract:
+−1.
+
+Therefore:
+(x² − 2)/(x + 1) = x − 1 − 1/(x + 1).
+
+As x becomes very large in magnitude, the remainder term approaches zero.
+
+Oblique asymptote:
+y = x − 1.
+
+6. Range:
+The range is all real numbers.
+One way to justify this is to set y = (x² − 2)/(x + 1) and rearrange:
+x² − 2 = yx + y
+x² − yx − (y + 2) = 0.
+
+For any real y, the discriminant is:
+Δ = y² + 4(y + 2)
+= y² + 4y + 8
+= (y + 2)² + 4.
+
+This is always positive, so there is a real x for every real y. Also x = −1 is never a solution of this equation, because substituting x = −1 into the left-hand side gives −1, not zero. Thus every real y is attained.
+
+7. Graph behaviour:
+- There is a vertical asymptote at x = −1.
+- The graph approaches the slant line y = x − 1 at both ends.
+- It crosses the x-axis at x = −√2 and x = √2.
+- It crosses the y-axis at (0, −2).
+
+Say:
+“This is the only function in Question 25 with an oblique asymptote. The division gives the line y = x − 1, and the remaining fraction tells us how the curve differs from that line.”
+
+============================================================
+GRAPH SKETCHING — HOW TO GUIDE STUDENTS
+============================================================
+
+When students draw each graph, ask them to follow this order:
+
+1. Draw and label the x- and y-axes.
+2. Draw vertical asymptotes as dashed vertical lines.
+3. Draw horizontal asymptotes as dashed horizontal lines, or oblique asymptotes as dashed slant lines.
+4. Plot all intercepts.
+5. Mark holes with open circles.
+6. Decide which side of an asymptote each branch occupies using test values.
+7. Sketch smooth branches that match the asymptotes and plotted points.
+
+Remind students:
+- An asymptote is not a point on the graph.
+- A hole is an open circle, not a filled point.
+- The graph cannot cross a vertical asymptote because the function is undefined there.
+- A graph can cross a horizontal or oblique asymptote at a finite x-value.
+- A sketch should be consistent with the domain, intercepts, holes and end behaviour.
+
+============================================================
+COMMON ERRORS TO WATCH FOR
+============================================================
+
+Rational inequalities:
+1. Multiplying by a variable denominator without checking its sign.
+2. Forgetting to move every term to one side.
+3. Combining fractions with an incorrect common denominator.
+4. Missing a denominator zero.
+5. Including a denominator zero in the final answer.
+6. Including a numerator zero for a strict inequality.
+7. Using zeros of the original numerator instead of the numerator after subtracting the other side.
+8. Reversing interval endpoints or writing interval notation incorrectly.
+
+Asymptotes:
+1. Comparing coefficients instead of degrees first.
+2. Forgetting to simplify common factors before applying the degree rule.
+3. Calling every non-horizontal asymptote an oblique asymptote.
+4. Giving only the slope when the question asks for the complete line.
+5. Treating the remainder as part of the oblique asymptote.
+6. Assuming a graph can never cross a horizontal or oblique asymptote.
+
+Graph features:
+1. Treating a cancelled denominator factor as if it disappears from the original domain.
+2. Calling a hole a vertical asymptote.
+3. Calling a hole an x-intercept.
+4. Forgetting to calculate the y-intercept by substituting x = 0.
+5. Giving a range without checking whether the asymptote value is attained.
+6. Drawing a curve that contradicts the sign of the function on an interval.
+
+============================================================
+FINAL REVIEW AND EXIT QUESTIONS
+============================================================
+
+Ask students to answer without looking at the worked examples.
+
+1. What values divide the number line in a rational inequality?
+Expected: Numerator zeros and denominator zeros.
+
+2. Which values must always be excluded?
+Expected: Values that make the original denominator zero.
+
+3. If the inequality includes equality, when can a critical value be included?
+Expected: A numerator zero can be included for ≤ or ≥, but a denominator zero cannot.
+
+4. What is the horizontal asymptote when the numerator degree is smaller?
+Expected: y = 0.
+
+5. What if the numerator and denominator have equal degree?
+Expected: The horizontal asymptote is the ratio of leading coefficients.
+
+6. What if the numerator degree is exactly one greater?
+Expected: An oblique asymptote; divide to find its equation.
+
+7. What does a cancelled common factor create?
+Expected: A hole, while the original x-value remains excluded from the domain.
+
+8. Can a graph cross a horizontal or oblique asymptote?
+Expected: Yes.
+
+Suggested closing words:
+“Today we used three related skills. Rational inequalities required us to track signs across intervals. Asymptotes described what rational graphs approach. Key-feature analysis brought the information together so that we can sketch a graph accurately.
+
+When you see a new rational function, do not start by guessing its shape. Start with the domain, factor the expression, find intercepts and asymptotes, and then use those facts to draw the graph.”
+
+============================================================
+ANSWER SUMMARY — QUICK TEACHER REFERENCE
+============================================================
+
+RATIONAL INEQUALITIES
+
+Q63:
+(x − 3)/(x + 3) ≤ 5
+Answer: (-∞, -9/2] ∪ (-3, ∞)
+
+Q64:
+(2x + 1)/(x − 4) > 3
+Answer: (4, 13)
+
+Q65:
+2/(x + 3) ≥ 1/(x − 1)
+Answer: (-3, 1) ∪ [5, ∞)
+
+Q66:
+1/(x − 1) < -1/(x + 2)
+Answer: (-∞, -2) ∪ (-1/2, 1)
+
+Q67:
+(x³ − 3x² + 5x − 29)/(x² − 7) > 3
+Answer: (-√7, √7) ∪ (5.344537…, ∞)
+
+Q68:
+(x⁴ − 3x³ + 2x² + 2)/(x⁵ − 2) ≥ 15
+Answer: (⁵√2, 1.162283…]
+where ⁵√2 ≈ 1.148698.
+
+Q69:
+(2x² + 6x − 8)/(2x² + 5x − 3) < 1
+Answer: (-∞, -3) ∪ (1/2, 5)
+
+Q70:
+1/(x² + x − 6) + (x − 2)/(x + 3) > (x + 3)/(x − 2)
+Answer: (-∞, -3) ∪ (-2/5, 2)
+
+ASYMPTOTES
+
+Q15:
+(a) Horizontal
+(b) Oblique
+(c) Oblique
+(d) Horizontal
+
+Q16:
+(a) y = 5
+(b) y = x − 6
+(c) y = x
+(d) y = 0
+
+Q17:
+(a) y = x
+(b) y = x + 1
+(c) y = 4x + 2
+(d) y = (3/5)x − 3/25
+
+Q18:
+(a) Slope 5; asymptote y = 5x − 20
+(b) Slope 6/5; asymptote y = (6/5)x − 6/25
+(c) Slope 6; asymptote y = 6x
+
+Q19:
+Oblique asymptote y = ax + b.
+
+KEY FEATURES — Q25
+
+(a) y = 1/(x + 3)
+Domain: x ≠ −3
+x-intercept: none
+y-intercept: (0, 1/3)
+Vertical asymptote: x = −3
+Horizontal asymptote: y = 0
+Range: y ≠ 0
+
+(b) y = x²/(x² + 2)
+Domain: all real x
+Intercepts: (0, 0)
+Vertical asymptote: none
+Horizontal asymptote: y = 1
+Range: [0, 1)
+
+(c) y = (x − 3)/(x² − x − 6)
+Domain: x ≠ −2, 3
+Simplified rule: y = 1/(x + 2), with x = 3 still excluded
+Hole: (3, 1/5)
+y-intercept: (0, 1/2)
+x-intercept: none
+Vertical asymptote: x = −2
+Horizontal asymptote: y = 0
+Range: y ≠ 0, 1/5
+
+(d) y = (x² − 2)/(x + 1)
+Domain: x ≠ −1
+x-intercepts: (−√2, 0), (√2, 0)
+y-intercept: (0, −2)
+Vertical asymptote: x = −1
+Oblique asymptote: y = x − 1
+Range: all real y
+
+END OF TEACHER SCRIPT
