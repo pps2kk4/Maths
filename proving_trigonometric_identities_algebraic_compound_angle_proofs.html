@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proving Trigonometric Identities: Algebraic &amp; Compound Angle Proofs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border-tone: #334155;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Academic Serif Mathematical Typography (Zero MathML) */
+    .math-expr {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.16em;
+      vertical-align: middle;
+    }
+
+    .math-display {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.32rem;
+      line-height: 1.55;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2em;
+    }
+
+    .math-expr i, .math-display i, .math-inline i {
+      font-style: italic;
+      padding-right: 0.04em;
+    }
+
+    .math-inline {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.06em;
+      white-space: nowrap;
+    }
+
+    .math-expr sup, .math-display sup, .math-inline sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.45em;
+      margin-left: 0.03em;
+    }
+
+    /* Stacked CSS Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.22em;
+      line-height: 1.18;
+      text-align: center;
+      font-size: 0.94em;
+    }
+
+    .frac .num {
+      display: block;
+      padding: 0 0.28em 0.14em 0.28em;
+      border-bottom: 1.5px solid currentColor;
+      width: 100%;
+    }
+
+    .frac .den {
+      display: block;
+      padding: 0.14em 0.28em 0 0.28em;
+      width: 100%;
+    }
+
+    /* Slide Visibility & Smooth Transition */
+    .slide {
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Progressive Proof Step Animation */
+    .proof-step {
+      display: none;
+    }
+
+    .proof-step.revealed {
+      display: flex;
+      animation: stepFade 0.22s ease-out;
+    }
+
+    @keyframes stepFade {
+      from {
+        opacity: 0;
+        transform: translateX(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Cancelation Highlights for Proof 8 */
+    .cancel-a {
+      background-color: rgba(157, 23, 77, 0.14);
+      border-bottom: 2px solid #9d174d;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    .cancel-b {
+      background-color: rgba(14, 116, 144, 0.14);
+      border-bottom: 2px solid #0e7490;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    /* Option button states */
+    .mc-option {
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mc-option:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Custom subtle scrollbar inside cards on compact viewports */
+    .slide-shell {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-tone);
+      color: var(--text-main);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+    }
+
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+    }
+
+    .accent-border {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md text-slate-100 border-b border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+          MHF4U &bull; Unit 5
+        </span>
+        <h1 id="topSlideTitle" class="text-sm sm:text-base font-bold text-white truncate">
+          Title &amp; Session Plan
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="slideSelect" class="sr-only">Jump to slide</label>
+        <select id="slideSelect" aria-label="Jump to slide" class="bg-slate-900 border border-slate-700 text-slate-100 text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1.5 max-w-[190px] sm:max-w-[260px] cursor-pointer">
+        </select>
+        <span id="pageIndicator" class="mono text-xs sm:text-sm font-semibold text-sky-300 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-lg shrink-0">
+          Page 1 / 25
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-slate-800">
+      <div id="topProgressBar" class="h-full transition-all duration-300" style="width: 4%; background-color: #38bdf8;"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Viewport -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-24 flex flex-col justify-center">
+    <div id="slidesRoot" class="w-full">
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 1: Deep Midnight Slate (#0f172a) | Ice Sky (#38bdf8)            -->
+      <!-- ===================================================================== -->
+      <section class="slide active" data-slide="1" data-title="Title &amp; Session Plan" data-bg="#0f172a" data-card="#162238" data-accent="#38bdf8" data-accent-soft="rgba(56,189,248,0.14)" data-border="#334155" data-text="#f8fafc" data-muted="#cbd5e1" data-dark="true">
+        <div class="slide-shell rounded-2xl p-6 sm:p-10 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="mono text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full accent-soft-bg accent-text">
+              Grade 12 Advanced Functions &bull; Unit 5
+            </span>
+            <span class="mono text-xs text-slate-400">25 Pages &bull; 8 Proofs &bull; 10 Checkpoints</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+            Proving Trigonometric Identities
+          </h2>
+          <p class="text-base sm:text-lg text-slate-300 mb-8 max-w-3xl leading-relaxed">
+            Algebraic Manipulation, Factoring, Compound Angles, and Double Angles
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div class="rounded-xl p-5 bg-slate-900/75 border border-slate-700/80">
+              <div class="mono text-xs font-bold accent-text mb-1">PART 1 &bull; PAGES 2–4</div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-1">Proof Rules &amp; Identity Reference</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Valid proof formatting, reciprocal, quotient, Pythagorean, compound, double angle, and algebraic factoring patterns.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-slate-900/75 border border-slate-700/80">
+              <div class="mono text-xs font-bold accent-text mb-1">PART 2 &bull; PAGES 5–16</div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-1">Algebraic &amp; Factoring Proofs (Proofs 1–6)</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Mixed powers, binomial expansion, reciprocal products, common denominators, completing the square, and sum of cubes.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-slate-900/75 border border-slate-700/80">
+              <div class="mono text-xs font-bold accent-text mb-1">PART 3 &bull; PAGES 17–21</div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-1">Compound &amp; Double Angle Proofs (Proofs 7–8)</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Evaluating <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>)cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>)</span>, reverse compound sine recognition, and tangent sum simplification.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-slate-900/75 border border-slate-700/80">
+              <div class="mono text-xs font-bold accent-text mb-1">PART 4 &bull; PAGES 22–25</div>
+              <h3 class="text-base sm:text-lg font-bold text-white mb-1">Error Analysis &amp; Strategy Review</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">Identifying invalid proof logic, checking common algebraic slips, strategy selection table, and session summary report.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-700/70">
+            <p class="text-sm text-slate-300">Use the arrow keys, jump menu, or Next button to begin.</p>
+            <button type="button" onclick="goToSlide(1)" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-sky-400 hover:bg-sky-300 text-slate-950 transition cursor-pointer">
+              Start Lesson &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 2: Crisp Porcelain (#f8fafc) | Cobalt Blue (#1d4ed8)            -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="2" data-title="Rules of a Valid Proof" data-bg="#f8fafc" data-card="#ffffff" data-accent="#1d4ed8" data-accent-soft="rgba(29,78,216,0.09)" data-border="#cbd5e1" data-text="#0f172a" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 1 &bull; Proof Foundations</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Rules of a Valid Proof</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+            An identity holds for all permissible values of the variable. Because equality is the conclusion we are proving, we cannot treat an identity as an equation to solve.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="rounded-xl p-5 bg-emerald-50/70 border border-emerald-300">
+              <h3 class="text-base sm:text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold">&check;</span>
+                Valid Operations
+              </h3>
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+                <li>Work on the <strong>Left Side (LS)</strong> and <strong>Right Side (RS)</strong> independently.</li>
+                <li>Substitute known trigonometric identities at any step.</li>
+                <li>Factor, expand, combine fractions over a common denominator, or split a numerator over a single denominator.</li>
+                <li>Stop once LS and RS are rewritten into identical expressions.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl p-5 bg-rose-50/75 border border-rose-300">
+              <h3 class="text-base sm:text-lg font-bold text-rose-900 mb-3 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold">&times;</span>
+                Invalid Operations
+              </h3>
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-800 list-disc pl-5">
+                <li>Adding, subtracting, multiplying, or dividing both sides across the equals sign.</li>
+                <li>Cross-multiplying fractions across the equals sign.</li>
+                <li>Assuming <span class="math-inline">LS = RS</span> before equivalence is shown.</li>
+                <li>Cancelling terms separated by <span class="math-inline">+</span> or <span class="math-inline">−</span> instead of common factors.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 sm:p-5 accent-soft-bg border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-1">Standard Proof Notation</p>
+              <p class="text-sm sm:text-base text-slate-800">
+                Always separate your columns clearly as <span class="mono font-bold text-blue-900">LS = ...</span> and <span class="mono font-bold text-blue-900">RS = ...</span>, then close with the formal conclusion <span class="math-inline font-bold text-blue-900">∴ LS = RS</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 3: Soft Mint Mist (#f0fdf4) | Forest Emerald (#047857)          -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="3" data-title="Identity Reference Toolkit" data-bg="#f0fdf4" data-card="#ffffff" data-accent="#047857" data-accent-soft="rgba(4,120,87,0.09)" data-border="#a7f3d0" data-text="#064e3b" data-muted="#374151" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 1 &bull; Formula Reference</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Identity Reference Toolkit</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-5">Every proof in today&apos;s session draws from these four identity families.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-200">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 mb-3">1. Reciprocal &amp; Quotient</h3>
+              <div class="space-y-2.5 text-slate-900">
+                <div class="math-expr">csc <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">sin <i>x</i></span></span>,&nbsp;&nbsp; sec <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">cos <i>x</i></span></span></div>
+                <div class="math-expr">tan <i>x</i> = <span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i></span></span>,&nbsp;&nbsp; cot <i>x</i> = <span class="frac"><span class="num">1</span><span class="den">tan <i>x</i></span></span> = <span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span></div>
+                <div class="math-expr font-semibold text-emerald-900">tan <i>x</i> · cot <i>x</i> = 1</div>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-200">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 mb-3">2. Pythagorean Identities</h3>
+              <div class="space-y-2.5 text-slate-900">
+                <div class="math-expr font-semibold">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1</div>
+                <div class="math-expr text-slate-700">⇒ sin<sup>2</sup><i>x</i> = 1 − cos<sup>2</sup><i>x</i>,&nbsp;&nbsp; cos<sup>2</sup><i>x</i> = 1 − sin<sup>2</sup><i>x</i></div>
+                <div class="math-expr">1 + tan<sup>2</sup><i>x</i> = sec<sup>2</sup><i>x</i>,&nbsp;&nbsp; 1 + cot<sup>2</sup><i>x</i> = csc<sup>2</sup><i>x</i></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-200">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 mb-3">3. Compound Angle Identities</h3>
+              <div class="space-y-2.5 text-slate-900">
+                <div class="math-expr">sin(<i>A</i> − <i>B</i>) = sin <i>A</i> cos <i>B</i> − cos <i>A</i> sin <i>B</i></div>
+                <div class="math-expr">cos(<i>A</i> − <i>B</i>) = cos <i>A</i> cos <i>B</i> + sin <i>A</i> sin <i>B</i></div>
+                <div class="math-expr">tan(<i>A</i> − <i>B</i>) = <span class="frac"><span class="num">tan <i>A</i> − tan <i>B</i></span><span class="den">1 + tan <i>A</i> tan <i>B</i></span></span></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-200">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 mb-3">4. Double Angle Identity</h3>
+              <div class="space-y-3 text-slate-900">
+                <div class="math-expr font-semibold">sin(2<i>θ</i>) = 2 sin <i>θ</i> cos <i>θ</i></div>
+                <div class="math-expr text-emerald-900 font-semibold">⇒ sin <i>θ</i> cos <i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin(2<i>θ</i>)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Useful whenever a product <span class="math-inline">sin <i>θ</i> cos <i>θ</i></span> appears with a non-special angle whose double is special.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 4: Warm Linen (#fffbeb) | Terracotta Amber (#b45309)            -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="4" data-title="Algebraic Patterns Used in Proofs" data-bg="#fffbeb" data-card="#ffffff" data-accent="#b45309" data-accent-soft="rgba(180,83,9,0.09)" data-border="#fde68a" data-text="#451a03" data-muted="#57534e" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 1 &bull; Algebraic Structure</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Algebraic Patterns Used in Proofs</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-6">Recognizing polynomial structure makes higher-degree and compound trigonometric proofs direct.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-5 bg-amber-50/70 border border-amber-200">
+              <p class="mono text-xs font-bold text-amber-800 mb-2">PATTERN 1 &bull; BINOMIAL SQUARE</p>
+              <div class="math-expr text-slate-900 font-semibold mb-2">(1 − sin<sup>2</sup><i>x</i>)<sup>2</sup> = 1 − 2 sin<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i></div>
+              <p class="text-sm text-slate-700">Always include the middle term <span class="math-inline">−2<i>ab</i></span>. Squaring does not distribute term-by-term.</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-amber-50/70 border border-amber-200">
+              <p class="mono text-xs font-bold text-amber-800 mb-2">PATTERN 2 &bull; COMPLETING THE SQUARE (4TH POWERS)</p>
+              <div class="math-expr text-slate-900 font-semibold mb-2"><i>a</i><sup>4</sup> + <i>b</i><sup>4</sup> = (<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>)<sup>2</sup> − 2<i>a</i><sup>2</sup><i>b</i><sup>2</sup></div>
+              <p class="text-sm text-slate-700">Adding and subtracting <span class="math-inline">2<i>a</i><sup>2</sup><i>b</i><sup>2</sup></span> exposes <span class="math-inline">(sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup> = 1</span>.</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-amber-50/70 border border-amber-200">
+              <p class="mono text-xs font-bold text-amber-800 mb-2">PATTERN 3 &bull; SUM OF CUBES</p>
+              <div class="math-expr text-slate-900 font-semibold mb-2"><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> = (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> − <i>ab</i> + <i>b</i><sup>2</sup>)</div>
+              <p class="text-sm text-slate-700">Sign order follows SOAP (Same, Opposite, Always Positive), with <span class="math-inline">−<i>ab</i></span> (no factor of 2).</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-amber-50/70 border border-amber-200">
+              <p class="mono text-xs font-bold text-amber-800 mb-2">PATTERN 4 &bull; FACTORING BY GROUPING</p>
+              <div class="math-expr text-slate-900 font-semibold mb-2">(<i>u</i> − <i>w</i>) + <i>v</i><sup>2</sup>(<i>u</i> − <i>w</i>) = (1 + <i>v</i><sup>2</sup>)(<i>u</i> − <i>w</i>)</div>
+              <p class="text-sm text-slate-700">Grouping exposes a binomial factor such as <span class="math-inline">(1 + tan<sup>2</sup><i>y</i>) = sec<sup>2</sup><i>y</i></span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 5: Pale Lavender (#f5f3ff) | Deep Indigo (#4338ca) | CP 1       -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="5" data-title="Proof 1: Setup &amp; Strategy" data-bg="#f5f3ff" data-card="#ffffff" data-accent="#4338ca" data-accent-soft="rgba(67,56,202,0.09)" data-border="#c7d2fe" data-text="#1e1b4b" data-muted="#4b5563" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 1 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 1: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-indigo-50/80 border border-indigo-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i> = cos<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> Both sides combine 2nd and 4th powers of sine and cosine. Rewriting <span class="math-inline">cos<sup>4</sup><i>x</i> = (cos<sup>2</sup><i>x</i>)<sup>2</sup></span> in terms of <span class="math-inline">sin<sup>2</sup><i>x</i></span> lets us rebuild the Right Side directly while staying strictly on the Left Side.
+          </p>
+
+          <!-- Checkpoint 1 Container -->
+          <div id="cp-1" class="rounded-xl p-5 bg-slate-50 border border-indigo-200"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 6: Glacier Blue (#f0f9ff) | Ocean Cerulean (#0369a1) | Proof 1  -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="6" data-title="Proof 1: Step-by-Step Proof" data-bg="#f0f9ff" data-card="#ffffff" data-accent="#0369a1" data-accent-soft="rgba(3,105,161,0.09)" data-border="#bae6fd" data-text="#0c4a6e" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 1 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-sky-900 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl">
+              sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i> = cos<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-100 hover:bg-sky-200 text-sky-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-proof1', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-sky-300 text-sky-900 hover:bg-sky-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-proof1" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 6</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="proof1">
+            <div class="lg:col-span-2 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-sky-800 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">LS = sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">Given LS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= sin<sup>2</sup><i>x</i> + (cos<sup>2</sup><i>x</i>)<sup>2</sup></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">Power Law</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= sin<sup>2</sup><i>x</i> + (1 − sin<sup>2</sup><i>x</i>)<sup>2</sup></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">Pythagorean Identity</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= sin<sup>2</sup><i>x</i> + 1 − 2 sin<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">Expand Binomial Square</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (1 − sin<sup>2</sup><i>x</i>) + sin<sup>4</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">Combine Like Terms</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= cos<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Pythagorean Identity</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-sky-800 border-b border-slate-200 pb-1.5 mb-3">Right Side (RS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">RS = cos<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i></div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="alt-proof1" class="hidden mt-4 rounded-xl p-4 bg-sky-50 border border-sky-200 text-sm text-slate-800 space-y-1.5">
+            <p class="mono text-xs font-bold uppercase text-sky-900">Alternative Method (Meet at 1 − sin²x cos²x)</p>
+            <div class="math-expr">LS = sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>(1 − sin<sup>2</sup><i>x</i>) = sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> − sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> = 1 − sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+            <div class="math-expr">RS = cos<sup>2</sup><i>x</i> + sin<sup>2</sup><i>x</i>(1 − cos<sup>2</sup><i>x</i>) = cos<sup>2</sup><i>x</i> + sin<sup>2</sup><i>x</i> − sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> = 1 − sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> &nbsp;&nbsp;∴ LS = RS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 7: Soft Peach Cream (#fff7ed) | Burnt Sienna (#c2410c) | CP 2   -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="7" data-title="Proof 2: Setup &amp; Strategy" data-bg="#fff7ed" data-card="#ffffff" data-accent="#c2410c" data-accent-soft="rgba(194,65,12,0.09)" data-border="#fed7aa" data-text="#431407" data-muted="#57534e" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 2 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 2: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-orange-50/80 border border-orange-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-orange-800 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              tan <i>x</i> − cot <i>x</i> = (tan <i>x</i> − 1)(cot <i>x</i> + 1)
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> The Right Side is a factored product of two binomials. Expanding the Right Side is far more direct than attempting to factor <span class="math-inline">tan <i>x</i> − cot <i>x</i></span> on the Left Side.
+          </p>
+
+          <!-- Checkpoint 2 Container -->
+          <div id="cp-2" class="rounded-xl p-5 bg-slate-50 border border-orange-200"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 8: Light Rose Tint (#fff1f2) | Crimson Berry (#be123c) | Proof 2-->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="8" data-title="Proof 2: Step-by-Step Proof" data-bg="#fff1f2" data-card="#ffffff" data-accent="#be123c" data-accent-soft="rgba(190,18,60,0.09)" data-border="#fecdd3" data-text="#4c0519" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 2 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-rose-900 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl">
+              tan <i>x</i> − cot <i>x</i> = (tan <i>x</i> − 1)(cot <i>x</i> + 1)
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-100 hover:bg-rose-200 text-rose-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-proof2" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 5</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="proof2">
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-rose-800 border-b border-slate-200 pb-1.5 mb-3">Left Side (LS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">LS = tan <i>x</i> − cot <i>x</i></div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <div class="math-inline font-bold">∴ LS = RS</div>
+                <div class="text-xs text-slate-700 font-normal mt-1">for <span class="math-inline">sin <i>x</i> ≠ 0, cos <i>x</i> ≠ 0</span></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-rose-800 border-b border-slate-200 pb-1.5">Right Side (RS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">RS = (tan <i>x</i> − 1)(cot <i>x</i> + 1)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold">Given RS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= tan <i>x</i> · cot <i>x</i> + tan <i>x</i> − cot <i>x</i> − 1</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold">FOIL Expansion</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= tan <i>x</i> · <span class="frac"><span class="num">1</span><span class="den">tan <i>x</i></span></span> + tan <i>x</i> − cot <i>x</i> − 1</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold">Reciprocal Identity</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= 1 + tan <i>x</i> − cot <i>x</i> − 1</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold">Simplify Product</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= tan <i>x</i> − cot <i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Combine Constants (1 − 1 = 0)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 9: Soft Periwinkle (#eef2ff) | Royal Violet (#4f46e5) | CP 3    -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="9" data-title="Proof 3: Setup &amp; Strategy" data-bg="#eef2ff" data-card="#ffffff" data-accent="#4f46e5" data-accent-soft="rgba(79,70,229,0.09)" data-border="#c7d2fe" data-text="#1e1b4b" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 3 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 3: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-indigo-50/80 border border-indigo-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              cos <i>x</i> = sin <i>x</i> · tan<sup>2</sup><i>x</i> · cot<sup>3</sup><i>x</i>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> The Right Side is a single product of trigonometric powers. Converting every factor into <span class="math-inline">sin <i>x</i></span> and <span class="math-inline">cos <i>x</i></span> (or pairing <span class="math-inline">tan <i>x</i> · cot <i>x</i> = 1</span>) exposes direct cancellations.
+          </p>
+
+          <!-- Checkpoint 3 Container -->
+          <div id="cp-3" class="rounded-xl p-5 bg-slate-50 border border-indigo-200"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 10: Pale Pistachio (#f7fee7) | Moss Green (#3f6212) | Proof 3   -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="10" data-title="Proof 3: Step-by-Step Proof" data-bg="#f7fee7" data-card="#ffffff" data-accent="#3f6212" data-accent-soft="rgba(63,98,18,0.09)" data-border="#d9f99d" data-text="#1a2e05" data-muted="#4b5563" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 3 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-lime-950 bg-lime-50 border border-lime-300 px-3.5 py-2 rounded-xl">
+              cos <i>x</i> = sin <i>x</i> · tan<sup>2</sup><i>x</i> · cot<sup>3</sup><i>x</i>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-lime-100 hover:bg-lime-200 text-lime-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-proof3', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-lime-400 text-lime-950 hover:bg-lime-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-proof3" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="proof3">
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-lime-900 border-b border-slate-200 pb-1.5 mb-3">Left Side (LS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">LS = cos <i>x</i></div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-lime-900 border-b border-slate-200 pb-1.5">Right Side (RS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">RS = sin <i>x</i> · tan<sup>2</sup><i>x</i> · cot<sup>3</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-semibold">Given RS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= sin <i>x</i> · <span class="frac"><span class="num">sin<sup>2</sup><i>x</i></span><span class="den">cos<sup>2</sup><i>x</i></span></span> · <span class="frac"><span class="num">cos<sup>3</sup><i>x</i></span><span class="den">sin<sup>3</sup><i>x</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-semibold">Quotient Identities</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin<sup>3</sup><i>x</i> · cos<sup>3</sup><i>x</i></span><span class="den">cos<sup>2</sup><i>x</i> · sin<sup>3</sup><i>x</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-semibold">Multiply Fractions</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= cos <i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Cancel sin³x &amp; cos²x</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="alt-proof3" class="hidden mt-4 rounded-xl p-4 bg-lime-50 border border-lime-300 text-sm text-slate-800 space-y-1.5">
+            <p class="mono text-xs font-bold uppercase text-lime-950">Alternative Method (Pair Reciprocals First)</p>
+            <div class="math-expr">RS = sin <i>x</i> · (tan <i>x</i> · cot <i>x</i>)<sup>2</sup> · cot <i>x</i> = sin <i>x</i> · (1)<sup>2</sup> · <span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span> = cos <i>x</i> = LS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 11: Warm Ivory (#fefce8) | Bronze Ochre (#a16207) | CP 4        -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="11" data-title="Proof 4: Setup &amp; Strategy" data-bg="#fefce8" data-card="#ffffff" data-accent="#a16207" data-accent-soft="rgba(161,98,7,0.09)" data-border="#fde047" data-text="#422006" data-muted="#57534e" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 4 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 4: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-yellow-50/85 border border-yellow-300 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-yellow-900 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              (sin <i>x</i> + cos <i>x</i>)(tan <i>x</i> + cot <i>x</i>) = sec <i>x</i> + csc <i>x</i>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> Instead of expanding four separate terms immediately, simplifying <span class="math-inline">(tan <i>x</i> + cot <i>x</i>)</span> into a single fraction exposes <span class="math-inline">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1</span> right away.
+          </p>
+
+          <!-- Checkpoint 4 Container -->
+          <div id="cp-4" class="rounded-xl p-5 bg-slate-50 border border-yellow-300"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 12: Cool Aqua Mist (#ecfeff) | Deep Cyan (#0e7490) | Proof 4    -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="12" data-title="Proof 4: Step-by-Step Proof" data-bg="#ecfeff" data-card="#ffffff" data-accent="#0e7490" data-accent-soft="rgba(14,116,144,0.09)" data-border="#a5f3fc" data-text="#164e63" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 4 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-cyan-950 bg-cyan-50 border border-cyan-200 px-3.5 py-2 rounded-xl">
+              (sin <i>x</i> + cos <i>x</i>)(tan <i>x</i> + cot <i>x</i>) = sec <i>x</i> + csc <i>x</i>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-100 hover:bg-cyan-200 text-cyan-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-proof4" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 8</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="proof4">
+            <div class="lg:col-span-2 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">LS = (sin <i>x</i> + cos <i>x</i>)(tan <i>x</i> + cot <i>x</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Given LS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)<span class="text-lg">(</span><span class="frac"><span class="num">sin <i>x</i></span><span class="den">cos <i>x</i></span></span> + <span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i></span></span><span class="text-lg">)</span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Quotient Identities</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)<span class="text-lg">(</span><span class="frac"><span class="num">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span><span class="text-lg">)</span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Common Denominator</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)<span class="text-lg">(</span><span class="frac"><span class="num">1</span><span class="den">sin <i>x</i> cos <i>x</i></span></span><span class="text-lg">)</span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Pythagorean Identity</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin <i>x</i> + cos <i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Multiply</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin <i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span> + <span class="frac"><span class="num">cos <i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Split Fraction</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">1</span><span class="den">cos <i>x</i></span></span> + <span class="frac"><span class="num">1</span><span class="den">sin <i>x</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-semibold">Cancel Common Factors</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= sec <i>x</i> + csc <i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Reciprocal Identities</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1.5 mb-3">Right Side (RS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">RS = sec <i>x</i> + csc <i>x</i></div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 13: Muted Orchid (#faf5ff) | Rich Plum (#7e22ce) | CP 5         -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="13" data-title="Proof 5: Setup &amp; Strategy" data-bg="#faf5ff" data-card="#ffffff" data-accent="#7e22ce" data-accent-soft="rgba(126,34,206,0.09)" data-border="#e9d5ff" data-text="#3b0764" data-muted="#4b5563" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 5 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 5: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-purple-50/80 border border-purple-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-purple-800 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i> = sin<sup>2</sup><i>x</i>(csc<sup>2</sup><i>x</i> − 2 cos<sup>2</sup><i>x</i>)
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> Expanding the Right Side produces the clean target <span class="math-inline">1 − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></span>. On the Left Side, we can relate <span class="math-inline">sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i></span> to <span class="math-inline">(sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup></span> by completing the square.
+          </p>
+
+          <!-- Checkpoint 5 Container -->
+          <div id="cp-5" class="rounded-xl p-5 bg-slate-50 border border-purple-200"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 14: Pale Sage (#ecfdf5) | Pine Teal (#065f46) | Proof 5         -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="14" data-title="Proof 5: Step-by-Step Proof" data-bg="#ecfdf5" data-card="#ffffff" data-accent="#065f46" data-accent-soft="rgba(6,95,70,0.09)" data-border="#a7f3d0" data-text="#064e3b" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 5 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof (Both Sides)</h2>
+            </div>
+            <div class="math-expr font-semibold text-emerald-950 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+              sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i> = sin<sup>2</sup><i>x</i>(csc<sup>2</sup><i>x</i> − 2 cos<sup>2</sup><i>x</i>)
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 hover:bg-emerald-200 text-emerald-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-proof5', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-300 text-emerald-900 hover:bg-emerald-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-proof5" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 9</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="proof5">
+            <!-- LS Column -->
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-emerald-900 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">LS = sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Given LS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin<sup>4</sup><i>x</i> + 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i>) − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Add &amp; Subtract 2sin²x cos²x</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Perfect Square Trinomial</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (1)<sup>2</sup> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Pythagorean Identity</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= 1 − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Simplified LS</span>
+              </div>
+            </div>
+
+            <!-- RS Column -->
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="mono text-xs font-bold uppercase tracking-wider text-emerald-900 border-b border-slate-200 pb-1.5">Right Side (RS)</div>
+
+                <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">RS = sin<sup>2</sup><i>x</i>(csc<sup>2</sup><i>x</i> − 2 cos<sup>2</sup><i>x</i>)</div>
+                  <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Given RS</span>
+                </div>
+                <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">= sin<sup>2</sup><i>x</i> · csc<sup>2</sup><i>x</i> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                  <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Distribute</span>
+                </div>
+                <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">= sin<sup>2</sup><i>x</i> · <span class="frac"><span class="num">1</span><span class="den">sin<sup>2</sup><i>x</i></span></span> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                  <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Reciprocal Identity</span>
+                </div>
+                <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                  <div class="math-expr text-emerald-950 font-semibold">= 1 − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+                  <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Matches LS &bull; ∴ LS = RS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="alt-proof5" class="hidden mt-4 rounded-xl p-4 bg-emerald-50 border border-emerald-200 text-sm text-slate-800 space-y-1.5">
+            <p class="mono text-xs font-bold uppercase text-emerald-900">Alternative Method (One-Sided RS &rarr; LS)</p>
+            <div class="math-expr">RS = 1 − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> = (sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></div>
+            <div class="math-expr">= sin<sup>4</sup><i>x</i> + 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> = sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i> = LS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 15: Blush Coral (#fef2f2) | Burgundy (#991b1b) | CP 6           -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="15" data-title="Proof 6: Setup &amp; Strategy" data-bg="#fef2f2" data-card="#ffffff" data-accent="#991b1b" data-accent-soft="rgba(153,27,27,0.09)" data-border="#fecaca" data-text="#450a0a" data-muted="#4b5563" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 2 &bull; Proof 6 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 6: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-red-50/80 border border-red-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-red-800 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i> = (1 − sin <i>x</i> cos <i>x</i>)(sin <i>x</i> + cos <i>x</i>)
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Observation:</strong> The Left Side has the exact form of a Sum of Cubes (<span class="math-inline"><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup></span>) with <span class="math-inline"><i>a</i> = sin <i>x</i></span> and <span class="math-inline"><i>b</i> = cos <i>x</i></span>. Factoring it immediately produces the <span class="math-inline">(sin <i>x</i> + cos <i>x</i>)</span> factor seen on the Right Side.
+          </p>
+
+          <!-- Checkpoint 6 Container -->
+          <div id="cp-6" class="rounded-xl p-5 bg-slate-50 border border-red-200"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 16: Frost Steel (#f1f5f9) | Navy Slate (#1e3a8a) | Proof 6      -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="16" data-title="Proof 6: Step-by-Step Proof" data-bg="#f1f5f9" data-card="#ffffff" data-accent="#1e3a8a" data-accent-soft="rgba(30,58,138,0.09)" data-border="#cbd5e1" data-text="#0f172a" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 6 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-blue-950 bg-blue-50 border border-blue-200 px-3.5 py-2 rounded-xl">
+              sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i> = (1 − sin <i>x</i> cos <i>x</i>)(sin <i>x</i> + cos <i>x</i>)
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-100 hover:bg-blue-200 text-blue-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-proof6', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-blue-300 text-blue-900 hover:bg-blue-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-proof6" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 5</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="proof6">
+            <div class="lg:col-span-2 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">LS = sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">Given LS</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)(sin<sup>2</sup><i>x</i> − sin <i>x</i> cos <i>x</i> + cos<sup>2</sup><i>x</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">Sum of Cubes</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)((sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>) − sin <i>x</i> cos <i>x</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">Group Pythagorean Terms</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= (sin <i>x</i> + cos <i>x</i>)(1 − sin <i>x</i> cos <i>x</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">Pythagorean Identity</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= (1 − sin <i>x</i> cos <i>x</i>)(sin <i>x</i> + cos <i>x</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Commutative Property</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-blue-900 border-b border-slate-200 pb-1.5 mb-3">Right Side (RS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">RS = (1 − sin <i>x</i> cos <i>x</i>)(sin <i>x</i> + cos <i>x</i>)</div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="alt-proof6" class="hidden mt-4 rounded-xl p-4 bg-blue-50 border border-blue-200 text-sm text-slate-800 space-y-1.5">
+            <p class="mono text-xs font-bold uppercase text-blue-900">Alternative Method (Expanding RS &rarr; LS)</p>
+            <div class="math-expr">RS = sin <i>x</i> + cos <i>x</i> − sin<sup>2</sup><i>x</i> cos <i>x</i> − sin <i>x</i> cos<sup>2</sup><i>x</i> = sin <i>x</i>(1 − cos<sup>2</sup><i>x</i>) + cos <i>x</i>(1 − sin<sup>2</sup><i>x</i>)</div>
+            <div class="math-expr">= sin <i>x</i>(sin<sup>2</sup><i>x</i>) + cos <i>x</i>(cos<sup>2</sup><i>x</i>) = sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i> = LS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 17: Soft Apricot (#ffedd5) | Rust Copper (#9a3412) | CP 7       -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="17" data-title="Angle Prep: Evaluating sin(π/12) cos(π/12)" data-bg="#ffedd5" data-card="#ffffff" data-accent="#9a3412" data-accent-soft="rgba(154,52,18,0.09)" data-border="#fdba74" data-text="#431407" data-muted="#57534e" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 3 &bull; Preparation for Proof 7</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+            Evaluating <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>)</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            The angle <span class="math-inline"><span class="frac"><span class="num">π</span><span class="den">12</span></span></span> (= 15&deg;) is not on the standard special triangles. However, doubling it gives <span class="math-inline">2 · <span class="frac"><span class="num">π</span><span class="den">12</span></span> = <span class="frac"><span class="num">π</span><span class="den">6</span></span></span> (= 30&deg;), which is a special angle with <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">6</span></span>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span></span>.
+          </p>
+
+          <div class="rounded-xl p-4 bg-orange-50 border border-orange-200 mb-5 flex flex-wrap items-center justify-center gap-3">
+            <div class="math-display text-orange-950 font-semibold">
+              sin(2<i>θ</i>) = 2 sin <i>θ</i> cos <i>θ</i> &nbsp;⇒&nbsp; sin <i>θ</i> cos <i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin(2<i>θ</i>)
+            </div>
+          </div>
+
+          <!-- Checkpoint 7 Container -->
+          <div id="cp-7" class="rounded-xl p-5 bg-slate-50 border border-orange-300"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 18: Powder Sky (#e0f2fe) | Sapphire (#075985) | CP 8            -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="18" data-title="Proof 7: Setup &amp; Strategy" data-bg="#e0f2fe" data-card="#ffffff" data-accent="#075985" data-accent-soft="rgba(7,89,133,0.09)" data-border="#7dd3fc" data-text="#082f49" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 3 &bull; Proof 7 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 7: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 bg-sky-50 border border-sky-200 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-sky-800 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              cos<span class="text-xl">(</span><span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i><span class="text-xl">)</span> sec <span class="frac"><span class="num">π</span><span class="den">12</span></span> − sin<span class="text-xl">(</span><span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i><span class="text-xl">)</span> csc <span class="frac"><span class="num">π</span><span class="den">12</span></span> = 4 sin <i>x</i>
+            </div>
+          </div>
+
+          <ol class="text-sm sm:text-base text-slate-700 space-y-2 list-decimal pl-5 mb-5">
+            <li>Rewrite <span class="math-inline">sec <span class="frac"><span class="num">π</span><span class="den">12</span></span> = <span class="frac"><span class="num">1</span><span class="den">cos(π/12)</span></span></span> and <span class="math-inline">csc <span class="frac"><span class="num">π</span><span class="den">12</span></span> = <span class="frac"><span class="num">1</span><span class="den">sin(π/12)</span></span></span>.</li>
+            <li>Combine the two fractions over the common denominator <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>)</span>.</li>
+            <li>Inspect the numerator: <span class="math-inline font-semibold text-sky-950">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>) − cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>)</span>.</li>
+          </ol>
+
+          <!-- Checkpoint 8 Container -->
+          <div id="cp-8" class="rounded-xl p-5 bg-slate-50 border border-sky-300"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 19: Seafoam Tint (#f0fdfa) | Dark Teal (#115e59) | Proof 7      -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="19" data-title="Proof 7: Step-by-Step Proof" data-bg="#f0fdfa" data-card="#ffffff" data-accent="#115e59" data-accent-soft="rgba(17,94,89,0.09)" data-border="#99f6e4" data-text="#134e4a" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 7 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-teal-950 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl text-base">
+              cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>) sec <span class="frac"><span class="num">π</span><span class="den">12</span></span> − sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>) csc <span class="frac"><span class="num">π</span><span class="den">12</span></span> = 4 sin <i>x</i>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-100 hover:bg-teal-200 text-teal-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-proof7', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-teal-300 text-teal-900 hover:bg-teal-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-proof7" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 6</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4" id="proof7">
+            <div class="lg:col-span-3 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-teal-900 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">LS = <span class="frac"><span class="num">cos(π/12 − <i>x</i>)</span><span class="den">cos(π/12)</span></span> − <span class="frac"><span class="num">sin(π/12 − <i>x</i>)</span><span class="den">sin(π/12)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">Reciprocal Identities</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin(π/12) cos(π/12 − <i>x</i>) − cos(π/12) sin(π/12 − <i>x</i>)</span><span class="den">sin(π/12) cos(π/12)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">Common Denominator</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin( π/12 − (π/12 − <i>x</i>) )</span><span class="den">(1/2) sin(2 · π/12)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">Compound Angle &amp; Double Angle</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin( π/12 − π/12 + <i>x</i> )</span><span class="den">(1/2) sin(π/6)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">Distribute Negative &amp; Simplify</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">= <span class="frac"><span class="num">sin <i>x</i></span><span class="den">(1/2)(1/2)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">Exact Value: sin(π/6) = 1/2</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold">= <span class="frac"><span class="num">sin <i>x</i></span><span class="den">1/4</span></span> = 4 sin <i>x</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Divide by Fraction</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-teal-900 border-b border-slate-200 pb-1.5 mb-3">Right Side (RS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900">RS = 4 sin <i>x</i></div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="alt-proof7" class="hidden mt-4 rounded-xl p-4 bg-teal-50 border border-teal-200 text-sm text-slate-800 space-y-1.5">
+            <p class="mono text-xs font-bold uppercase text-teal-900">Alternative Method (Expand Directly)</p>
+            <div class="math-expr">Expand cos(π/12 − <i>x</i>) and sin(π/12 − <i>x</i>), then divide by cos(π/12) and sin(π/12):</div>
+            <div class="math-expr">LS = (cos <i>x</i> + tan(π/12) sin <i>x</i>) − (cos <i>x</i> − cot(π/12) sin <i>x</i>) = (tan(π/12) + cot(π/12)) sin <i>x</i> = <span class="frac"><span class="num">sin <i>x</i></span><span class="den">sin(π/12) cos(π/12)</span></span> = 4 sin <i>x</i> = RS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 20: Champagne Sand (#fef9c3) | Espresso Gold (#854d0e) | CP 9   -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="20" data-title="Proof 8: Setup &amp; Strategy" data-bg="#fef9c3" data-card="#ffffff" data-accent="#854d0e" data-accent-soft="rgba(133,77,14,0.1)" data-border="#fde047" data-text="#422006" data-muted="#57534e" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 3 &bull; Proof 8 of 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Proof 8: Setup &amp; Strategy</h2>
+
+          <div class="rounded-xl p-4 bg-yellow-50 border border-yellow-300 text-center mb-5">
+            <div class="mono text-[11px] font-bold uppercase tracking-wider text-yellow-900 mb-1">Identity to Prove</div>
+            <div class="math-display text-slate-950 font-semibold">
+              tan(<i>x</i> − <i>y</i>) + tan(<i>y</i> − <i>z</i>) = <span class="frac"><span class="num">sec<sup>2</sup><i>y</i> (tan <i>x</i> − tan <i>z</i>)</span><span class="den">(1 + tan <i>x</i> tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>)</span></span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+            <strong>Structural Clue:</strong> Examine the two factors in the Right Side denominator: <span class="math-inline">(1 + tan <i>x</i> tan <i>y</i>)</span> and <span class="math-inline">(1 + tan <i>y</i> tan <i>z</i>)</span>. These are the exact denominators produced when expanding <span class="math-inline">tan(<i>x</i> − <i>y</i>)</span> and <span class="math-inline">tan(<i>y</i> − <i>z</i>)</span>.
+          </p>
+
+          <!-- Checkpoint 9 Container -->
+          <div id="cp-9" class="rounded-xl p-5 bg-slate-50 border border-yellow-300"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 21: Soft Mauve (#fdf2f8) | Deep Magenta (#9d174d) | Proof 8     -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="21" data-title="Proof 8: Step-by-Step Proof" data-bg="#fdf2f8" data-card="#ffffff" data-accent="#9d174d" data-accent-soft="rgba(157,23,77,0.09)" data-border="#fbcfe8" data-text="#500724" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Proof 8 &bull; Solution</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Step-by-Step Proof</h2>
+            </div>
+            <div class="math-expr font-semibold text-pink-950 bg-pink-50 border border-pink-200 px-3 py-1.5 rounded-xl text-sm sm:text-base">
+              tan(<i>x</i> − <i>y</i>) + tan(<i>y</i> − <i>z</i>) = <span class="frac"><span class="num">sec<sup>2</sup><i>y</i> (tan <i>x</i> − tan <i>z</i>)</span><span class="den">(1 + tan <i>x</i> tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>)</span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('proof8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('proof8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-pink-100 hover:bg-pink-200 text-pink-950 cursor-pointer transition">Show All Steps</button>
+            <button type="button" onclick="resetSteps('proof8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-proof8" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 6</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4" id="proof8">
+            <div class="lg:col-span-3 rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2">
+              <div class="mono text-xs font-bold uppercase tracking-wider text-pink-900 border-b border-slate-200 pb-1.5">Left Side (LS)</div>
+
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900 text-base">LS = <span class="frac"><span class="num">tan <i>x</i> − tan <i>y</i></span><span class="den">1 + tan <i>x</i> tan <i>y</i></span></span> + <span class="frac"><span class="num">tan <i>y</i> − tan <i>z</i></span><span class="den">1 + tan <i>y</i> tan <i>z</i></span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-pink-100 text-pink-900 font-semibold">Tangent Compound Angle</span>
+              </div>
+
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900 text-base">= <span class="frac"><span class="num">(tan <i>x</i> − tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>) + (tan <i>y</i> − tan <i>z</i>)(1 + tan <i>x</i> tan <i>y</i>)</span><span class="den">(1 + tan <i>x</i> tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-pink-100 text-pink-900 font-semibold">Common Denominator</span>
+              </div>
+
+              <div class="proof-step flex-col gap-1.5 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-xs font-bold text-slate-600 uppercase">Expand Numerator:</span>
+                  <span class="mono text-[11px] px-2 py-0.5 rounded bg-pink-100 text-pink-900 font-semibold">FOIL Expansion</span>
+                </div>
+                <div class="math-expr text-slate-900 text-base">
+                  1st product: tan <i>x</i> <span class="cancel-a">+ tan <i>x</i> tan <i>y</i> tan <i>z</i></span> <span class="cancel-b">− tan <i>y</i></span> − tan<sup>2</sup><i>y</i> tan <i>z</i>
+                </div>
+                <div class="math-expr text-slate-900 text-base">
+                  2nd product: <span class="cancel-b">+ tan <i>y</i></span> + tan <i>x</i> tan<sup>2</sup><i>y</i> − tan <i>z</i> <span class="cancel-a">− tan <i>x</i> tan <i>y</i> tan <i>z</i></span>
+                </div>
+              </div>
+
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900 text-base">Numerator = tan <i>x</i> − tan <i>z</i> + tan <i>x</i> tan<sup>2</sup><i>y</i> − tan<sup>2</sup><i>y</i> tan <i>z</i></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-pink-100 text-pink-900 font-semibold">Cancel Opposite Pairs</span>
+              </div>
+
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900 text-base">Numerator = (tan <i>x</i> − tan <i>z</i>) + tan<sup>2</sup><i>y</i>(tan <i>x</i> − tan <i>z</i>) = (1 + tan<sup>2</sup><i>y</i>)(tan <i>x</i> − tan <i>z</i>)</div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-pink-100 text-pink-900 font-semibold">Factor by Grouping</span>
+              </div>
+
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-semibold text-base">LS = <span class="frac"><span class="num">sec<sup>2</sup><i>y</i> (tan <i>x</i> − tan <i>z</i>)</span><span class="den">(1 + tan <i>x</i> tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>)</span></span></div>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold">Pythagorean: 1 + tan²y = sec²y</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4">
+              <div>
+                <div class="mono text-xs font-bold uppercase tracking-wider text-pink-900 border-b border-slate-200 pb-1.5 mb-3">Right Side (RS)</div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="math-expr text-slate-900 text-sm">
+                    RS = <span class="frac"><span class="num">sec<sup>2</sup><i>y</i> (tan <i>x</i> − tan <i>z</i>)</span><span class="den">(1 + tan <i>x</i> tan <i>y</i>)(1 + tan <i>y</i> tan <i>z</i>)</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
+                <span class="math-inline font-bold">∴ LS = RS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 22: Rose Quartz (#ffe4e6) | Garnet Red (#9f1239) | CP 10        -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="22" data-title="Error Analysis: Spot the Invalid Proof" data-bg="#ffe4e6" data-card="#ffffff" data-accent="#9f1239" data-accent-soft="rgba(159,18,57,0.09)" data-border="#fda4af" data-text="#4c0519" data-muted="#4b5563" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 4 &bull; Error Analysis</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Spot the Invalid Proof</h2>
+          <p class="text-sm sm:text-base text-slate-700 mb-4">
+            Examine the attempted 4-line proof below for <span class="math-inline font-semibold">sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i> = sin<sup>2</sup><i>x</i>(csc<sup>2</sup><i>x</i> − 2 cos<sup>2</sup><i>x</i>)</span>.
+          </p>
+
+          <div class="rounded-xl p-4 bg-rose-50/75 border border-rose-300 mb-5 space-y-2 text-sm sm:text-base text-slate-900">
+            <div class="flex flex-wrap gap-2"><span class="mono text-xs font-bold text-rose-800 w-16 shrink-0 pt-1">Line 1:</span> <span class="math-expr">Divide both sides by sin<sup>2</sup><i>x</i>: <span class="frac"><span class="num">sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i></span><span class="den">sin<sup>2</sup><i>x</i></span></span> = csc<sup>2</sup><i>x</i> − 2 cos<sup>2</sup><i>x</i></span></div>
+            <div class="flex flex-wrap gap-2"><span class="mono text-xs font-bold text-rose-800 w-16 shrink-0 pt-1">Line 2:</span> <span class="math-expr">Rewrite LS as sin<sup>2</sup><i>x</i> + <span class="frac"><span class="num">cos<sup>4</sup><i>x</i></span><span class="den">sin<sup>2</sup><i>x</i></span></span></span></div>
+            <div class="flex flex-wrap gap-2"><span class="mono text-xs font-bold text-rose-800 w-16 shrink-0 pt-1">Line 3:</span> <span class="math-expr">Rewrite RS as <span class="frac"><span class="num">1</span><span class="den">sin<sup>2</sup><i>x</i></span></span> − 2 cos<sup>2</sup><i>x</i></span></div>
+            <div class="flex flex-wrap gap-2"><span class="mono text-xs font-bold text-rose-800 w-16 shrink-0 pt-1">Line 4:</span> <span class="math-expr">Conclude LS = RS.</span></div>
+          </div>
+
+          <!-- Checkpoint 10 Container -->
+          <div id="cp-10" class="rounded-xl p-5 bg-slate-50 border border-rose-300"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 23: Mist Turquoise (#cffafe) | Petrol Blue (#155e75)            -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="23" data-title="Quick Diagnostic: Sign &amp; Algebra Precision" data-bg="#cffafe" data-card="#ffffff" data-accent="#155e75" data-accent-soft="rgba(21,94,117,0.09)" data-border="#67e8f9" data-text="#083344" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 4 &bull; Precision Check</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Sign &amp; Algebra Precision</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-6">Click each common algebraic slip below to reveal the correct rule and verification.</p>
+
+          <div class="space-y-4">
+            <!-- Trap Card 1 -->
+            <div class="rounded-xl border border-cyan-300 bg-cyan-50/50 overflow-hidden">
+              <button type="button" onclick="toggleTrap('trap-1', this)" class="w-full text-left p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 hover:bg-cyan-50 transition cursor-pointer">
+                <div>
+                  <span class="mono text-xs font-bold uppercase text-rose-700">Slip 1 &bull; Missing Middle Term</span>
+                  <div class="math-expr text-slate-900 font-semibold mt-1">(1 − sin<sup>2</sup><i>x</i>)<sup>2</sup> ≠ 1 − sin<sup>4</sup><i>x</i></div>
+                </div>
+                <span class="mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cyan-800 text-white trap-label">View Correct Fix</span>
+              </button>
+              <div id="trap-1" class="hidden px-5 pb-5 pt-2 border-t border-cyan-200 bg-white">
+                <div class="math-expr text-emerald-900 font-semibold mb-1.5">Correct: (1 − sin<sup>2</sup><i>x</i>)<sup>2</sup> = 1 − 2 sin<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i></div>
+                <p class="text-sm text-slate-700">Apply <span class="math-inline">(<i>a</i> − <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> − 2<i>ab</i> + <i>b</i><sup>2</sup></span>. Without the <span class="math-inline">−2 sin<sup>2</sup><i>x</i></span> term, Proof 1 cannot simplify <span class="math-inline">sin<sup>2</sup><i>x</i> − 2 sin<sup>2</sup><i>x</i></span> to <span class="math-inline">−sin<sup>2</sup><i>x</i></span>.</p>
+              </div>
+            </div>
+
+            <!-- Trap Card 2 -->
+            <div class="rounded-xl border border-cyan-300 bg-cyan-50/50 overflow-hidden">
+              <button type="button" onclick="toggleTrap('trap-2', this)" class="w-full text-left p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 hover:bg-cyan-50 transition cursor-pointer">
+                <div>
+                  <span class="mono text-xs font-bold uppercase text-rose-700">Slip 2 &bull; Dropping Brackets During Angle Subtraction</span>
+                  <div class="math-expr text-slate-900 font-semibold mt-1"><span class="frac"><span class="num">π</span><span class="den">12</span></span> − <span class="text-lg">(</span><span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i><span class="text-lg">)</span> ≠ −<i>x</i></div>
+                </div>
+                <span class="mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cyan-800 text-white trap-label">View Correct Fix</span>
+              </button>
+              <div id="trap-2" class="hidden px-5 pb-5 pt-2 border-t border-cyan-200 bg-white">
+                <div class="math-expr text-emerald-900 font-semibold mb-1.5">Correct: <span class="frac"><span class="num">π</span><span class="den">12</span></span> − <span class="text-lg">(</span><span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i><span class="text-lg">)</span> = <span class="frac"><span class="num">π</span><span class="den">12</span></span> − <span class="frac"><span class="num">π</span><span class="den">12</span></span> + <i>x</i> = +<i>x</i></div>
+                <p class="text-sm text-slate-700">Always keep parentheses around the entire second angle <span class="math-inline"><i>B</i></span> when writing <span class="math-inline">sin(<i>A</i> − <i>B</i>)</span>, then distribute the negative sign to every term inside.</p>
+              </div>
+            </div>
+
+            <!-- Trap Card 3 -->
+            <div class="rounded-xl border border-cyan-300 bg-cyan-50/50 overflow-hidden">
+              <button type="button" onclick="toggleTrap('trap-3', this)" class="w-full text-left p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 hover:bg-cyan-50 transition cursor-pointer">
+                <div>
+                  <span class="mono text-xs font-bold uppercase text-rose-700">Slip 3 &bull; Sum of Cubes Middle Sign</span>
+                  <div class="math-expr text-slate-900 font-semibold mt-1"><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> ≠ (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> + <i>ab</i> + <i>b</i><sup>2</sup>)</div>
+                </div>
+                <span class="mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cyan-800 text-white trap-label">View Correct Fix</span>
+              </button>
+              <div id="trap-3" class="hidden px-5 pb-5 pt-2 border-t border-cyan-200 bg-white">
+                <div class="math-expr text-emerald-900 font-semibold mb-1.5">Correct: <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> = (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> − <i>ab</i> + <i>b</i><sup>2</sup>)</div>
+                <p class="text-sm text-slate-700">Use the SOAP sign order (Same, Opposite, Always Positive). The negative middle term ensures the cross terms cancel when expanded.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 24: Cool Fog (#e2e8f0) | Charcoal Indigo (#312e81)              -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="24" data-title="Proof Strategy Decision Matrix" data-bg="#e2e8f0" data-card="#ffffff" data-accent="#312e81" data-accent-soft="rgba(49,46,129,0.09)" data-border="#94a3b8" data-text="#0f172a" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Part 4 &bull; Strategy Reference</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Proof Strategy Decision Matrix</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-4">Match the algebraic or trigonometric clue in the identity to the most direct proof method.</p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-indigo-950 text-white">
+                  <th class="p-3 font-bold w-20">Proof</th>
+                  <th class="p-3 font-bold">Structural Clue</th>
+                  <th class="p-3 font-bold">Direct Strategy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 1</td>
+                  <td class="p-2.5">Mixed 2nd &amp; 4th powers (<span class="math-inline">sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>)</td>
+                  <td class="p-2.5">Replace <span class="math-inline">cos<sup>4</sup><i>x</i></span> with <span class="math-inline">(1 − sin<sup>2</sup><i>x</i>)<sup>2</sup></span>, expand, and regroup.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 2</td>
+                  <td class="p-2.5">Factored binomial with <span class="math-inline">tan</span> &amp; <span class="math-inline">cot</span></td>
+                  <td class="p-2.5">Expand the factored side and apply <span class="math-inline">tan <i>x</i> · cot <i>x</i> = 1</span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 3</td>
+                  <td class="p-2.5">Product of powers (<span class="math-inline">sin, tan<sup>2</sup>, cot<sup>3</sup></span>)</td>
+                  <td class="p-2.5">Convert to <span class="math-inline">sin</span>/<span class="math-inline">cos</span> or pair <span class="math-inline">(tan <i>x</i> · cot <i>x</i>) = 1</span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 4</td>
+                  <td class="p-2.5"><span class="math-inline">(sin <i>x</i> + cos <i>x</i>)(tan <i>x</i> + cot <i>x</i>)</span></td>
+                  <td class="p-2.5">Combine <span class="math-inline">tan <i>x</i> + cot <i>x</i></span> into <span class="math-inline">1 / (sin <i>x</i> cos <i>x</i>)</span> first, then split.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 5</td>
+                  <td class="p-2.5">Pure 4th powers (<span class="math-inline">sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>)</td>
+                  <td class="p-2.5">Complete the square: <span class="math-inline">(sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i></span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 6</td>
+                  <td class="p-2.5">Sum of cubes (<span class="math-inline">sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i></span>)</td>
+                  <td class="p-2.5">Factor via <span class="math-inline"><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> = (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> − <i>ab</i> + <i>b</i><sup>2</sup>)</span> and use <span class="math-inline">sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i> = 1</span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 7</td>
+                  <td class="p-2.5">Non-special angle (<span class="math-inline">π/12</span>) with <span class="math-inline">sec</span>/<span class="math-inline">csc</span></td>
+                  <td class="p-2.5">Combine fractions, collapse numerator via <span class="math-inline">sin(<i>A</i> − <i>B</i>)</span>, use <span class="math-inline">sin(2<i>θ</i>)</span> below.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 mono font-bold text-indigo-900">Proof 8</td>
+                  <td class="p-2.5">Sum of <span class="math-inline">tan(<i>x</i> − <i>y</i>) + tan(<i>y</i> − <i>z</i>)</span></td>
+                  <td class="p-2.5">Expand via <span class="math-inline">tan(<i>A</i> − <i>B</i>)</span>, combine, cancel, group to expose <span class="math-inline">1 + tan<sup>2</sup><i>y</i> = sec<sup>2</sup><i>y</i></span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SLIDE 25: Deep Navy Canvas (#0b132b) | White Summary Card             -->
+      <!-- ===================================================================== -->
+      <section class="slide" data-slide="25" data-title="Session Progress &amp; Summary Report" data-bg="#0b132b" data-card="#ffffff" data-accent="#059669" data-accent-soft="rgba(5,150,105,0.1)" data-border="#cbd5e1" data-text="#0f172a" data-muted="#475569" data-dark="false">
+        <div class="slide-shell rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1">Session Report</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Progress &amp; Concept Summary</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resetAllCheckpoints()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer transition">
+                Reset All Checkpoints
+              </button>
+              <button type="button" onclick="goToSlide(0)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition">
+                Return to Slide 1
+              </button>
+            </div>
+          </div>
+
+          <!-- Top 3 Summary KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200">
+              <div class="mono text-xs font-bold uppercase text-slate-500 mb-1">Checkpoints Attempted</div>
+              <div id="sumAttempted" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0 / 10</div>
+            </div>
+            <div class="rounded-xl p-4 bg-emerald-50 border border-emerald-200">
+              <div class="mono text-xs font-bold uppercase text-emerald-800 mb-1">First-Attempt Accuracy</div>
+              <div id="sumFirstAttempt" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">0 / 10 (0%)</div>
+            </div>
+            <div class="rounded-xl p-4 bg-amber-50 border border-amber-200">
+              <div class="mono text-xs font-bold uppercase text-amber-800 mb-1">Correct After Review</div>
+              <div id="sumResolved" class="text-2xl sm:text-3xl font-extrabold text-amber-900">0 / 10</div>
+            </div>
+          </div>
+
+          <h3 class="mono text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Concept-by-Concept Status</h3>
+          <div id="conceptStatusGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically from checkpoint state -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Control Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md text-slate-100 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button" onclick="prevSlide()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-white border border-slate-700 cursor-pointer transition">
+        &larr; Previous
+      </button>
+
+      <div class="flex items-center gap-3">
+        <span id="checkpointPill" class="mono text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-emerald-300">
+          Checkpoints: 0 / 10
+        </span>
+        <span class="hidden md:inline text-xs text-slate-400">Arrow keys &larr; / &rarr; to navigate</span>
+      </div>
+
+      <button id="nextBtn" type="button" onclick="nextSlide()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-400 hover:bg-sky-300 disabled:opacity-35 disabled:pointer-events-none text-slate-950 cursor-pointer transition">
+        Next &rarr;
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       DATA MODEL: 10 GRADED CHECKPOINTS
+       ========================================================================= */
+    const CHECKPOINTS = [
+      {
+        id: 'cp-1',
+        slideIndex: 4,
+        type: 'mc',
+        conceptName: 'Pythagorean Substitution',
+        questionHtml: 'Working strictly on the Left Side (<span class="math-inline">sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>), which substitution is valid and moves toward the Right Side?',
+        confirmText: 'Exactly right. Rewriting cos⁴x as (1 − sin²x)² keeps the work strictly on LS and prepares an expansion in sine.',
+        correctIndex: 1,
+        revealReasoning: 'Because cos²x = 1 − sin²x, we have cos⁴x = (cos²x)² = (1 − sin²x)², giving LS = sin²x + (1 − sin²x)².',
+        options: [
+          {
+            label: 'A',
+            html: 'Subtract <span class="math-inline">sin<sup>2</sup><i>x</i></span> from both sides to get <span class="math-inline">cos<sup>4</sup><i>x</i> = cos<sup>2</sup><i>x</i> + sin<sup>4</sup><i>x</i> − sin<sup>2</sup><i>x</i></span>',
+            hint: 'You cannot move terms across the equals sign in a proof; keep LS and RS completely separate.'
+          },
+          {
+            label: 'B',
+            html: 'Rewrite <span class="math-inline">cos<sup>4</sup><i>x</i></span> as <span class="math-inline">(1 − sin<sup>2</sup><i>x</i>)<sup>2</sup></span> so <span class="math-inline">LS = sin<sup>2</sup><i>x</i> + (1 − sin<sup>2</sup><i>x</i>)<sup>2</sup></span>',
+            hint: ''
+          },
+          {
+            label: 'C',
+            html: 'Rewrite <span class="math-inline">cos<sup>4</sup><i>x</i></span> as <span class="math-inline">1 − sin<sup>4</sup><i>x</i></span> so <span class="math-inline">LS = sin<sup>2</sup><i>x</i> + 1 − sin<sup>4</sup><i>x</i></span>',
+            hint: 'Recall that cos²x = 1 − sin²x, so cos⁴x = (cos²x)² = (1 − sin²x)², not 1 − sin⁴x.'
+          },
+          {
+            label: 'D',
+            html: 'Replace <span class="math-inline">sin<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></span> directly with <span class="math-inline">1</span>',
+            hint: 'sin²x + cos²x = 1 only applies when both exponents are 2.'
+          }
+        ]
+      },
+      {
+        id: 'cp-2',
+        slideIndex: 6,
+        type: 'short',
+        conceptName: 'Reciprocal Products',
+        questionHtml: 'When expanding <span class="math-inline">(tan <i>x</i> − 1)(cot <i>x</i> + 1)</span>, what exact number does the first term (<span class="math-inline">tan <i>x</i> · cot <i>x</i></span>) simplify to (where defined)?',
+        placeholder: 'Enter number',
+        accepted: ['1', '+1', '1.0', 'one'],
+        confirmText: 'Correct. Since cot x = 1 / tan x, the product tan x · cot x equals 1.',
+        firstWrongHint: 'Write cot x as 1 / tan x and multiply tan x · (1 / tan x). Try again.',
+        revealReasoning: 'By the reciprocal identity cot x = 1 / tan x, multiplying tan x · cot x gives tan x · (1 / tan x) = 1.'
+      },
+      {
+        id: 'cp-3',
+        slideIndex: 8,
+        type: 'mc',
+        conceptName: 'Quotient & Exponent Laws',
+        questionHtml: 'If we rewrite <span class="math-inline">RS = sin <i>x</i> · tan<sup>2</sup><i>x</i> · cot<sup>3</sup><i>x</i></span> entirely in terms of <span class="math-inline">sin <i>x</i></span> and <span class="math-inline">cos <i>x</i></span>, what unsimplified single fraction do we obtain?',
+        confirmText: 'That is the key step. Now sin³x cancels completely and cos³x / cos²x simplifies to cos x.',
+        correctIndex: 0,
+        revealReasoning: 'Multiplying sin x · (sin²x / cos²x) · (cos³x / sin³x) combines the numerators to sin³x · cos³x and the denominators to cos²x · sin³x.',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-expr"><span class="frac"><span class="num">sin<sup>3</sup><i>x</i> · cos<sup>3</sup><i>x</i></span><span class="den">cos<sup>2</sup><i>x</i> · sin<sup>3</sup><i>x</i></span></span></span>',
+            hint: ''
+          },
+          {
+            label: 'B',
+            html: '<span class="math-expr"><span class="frac"><span class="num">sin<sup>2</sup><i>x</i> · cos<sup>3</sup><i>x</i></span><span class="den">cos<sup>2</sup><i>x</i> · sin<sup>3</sup><i>x</i></span></span></span>',
+            hint: 'Do not overlook the leading sin x factor: sin x · sin²x = sin³x.'
+          },
+          {
+            label: 'C',
+            html: '<span class="math-expr"><span class="frac"><span class="num">sin<sup>3</sup><i>x</i> · cos<sup>2</sup><i>x</i></span><span class="den">cos<sup>3</sup><i>x</i> · sin<sup>3</sup><i>x</i></span></span></span>',
+            hint: 'Check the quotient identities: tan²x = sin²x / cos²x and cot³x = cos³x / sin³x.'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-expr"><span class="frac"><span class="num">sin <i>x</i> · cos<sup>3</sup><i>x</i></span><span class="den">cos<sup>2</sup><i>x</i> · sin<sup>2</sup><i>x</i></span></span></span>',
+            hint: 'Apply the exponents to both the numerator and denominator of tan x and cot x.'
+          }
+        ]
+      },
+      {
+        id: 'cp-4',
+        slideIndex: 10,
+        type: 'mc',
+        conceptName: 'Combining Trig Fractions',
+        questionHtml: 'When rewritten in terms of <span class="math-inline">sin <i>x</i></span> and <span class="math-inline">cos <i>x</i></span> and combined over a common denominator, what does <span class="math-inline">(tan <i>x</i> + cot <i>x</i>)</span> simplify to?',
+        confirmText: 'Correct. Combining sin x/cos x + cos x/sin x produces (sin²x + cos²x) / (sin x cos x) = 1 / (sin x cos x).',
+        correctIndex: 1,
+        revealReasoning: 'Over the common denominator sin x cos x, the numerator becomes sin²x + cos²x = 1, giving 1 / (sin x cos x).',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-expr"><span class="frac"><span class="num">sin <i>x</i> + cos <i>x</i></span><span class="den">sin <i>x</i> cos <i>x</i></span></span></span>',
+            hint: 'When adding sin x/cos x + cos x/sin x, multiplying to reach the common denominator squares both numerators.'
+          },
+          {
+            label: 'B',
+            html: '<span class="math-expr"><span class="frac"><span class="num">1</span><span class="den">sin <i>x</i> cos <i>x</i></span></span></span>',
+            hint: ''
+          },
+          {
+            label: 'C',
+            html: '<span class="math-expr"><span class="frac"><span class="num">1</span><span class="den">sin <i>x</i> + cos <i>x</i></span></span></span>',
+            hint: 'The common denominator of cos x and sin x is their product sin x cos x, not their sum.'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-expr"><span class="frac"><span class="num">2</span><span class="den">sin <i>x</i> cos <i>x</i></span></span></span>',
+            hint: 'Recall the Pythagorean identity: sin²x + cos²x = 1, not 2.'
+          }
+        ]
+      },
+      {
+        id: 'cp-5',
+        slideIndex: 12,
+        type: 'mc',
+        conceptName: 'Completing the Square with 4th Powers',
+        questionHtml: 'Which expression is algebraically equal to <span class="math-inline">(sin<sup>2</sup><i>x</i> + cos<sup>2</sup><i>x</i>)<sup>2</sup></span>?',
+        confirmText: 'Exactly right. Subtracting 2 sin²x cos²x from this square isolates sin⁴x + cos⁴x.',
+        correctIndex: 1,
+        revealReasoning: 'Applying (a + b)² = a² + 2ab + b² with a = sin²x and b = cos²x yields sin⁴x + 2 sin²x cos²x + cos⁴x.',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-expr">sin<sup>4</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>',
+            hint: 'Remember (a + b)² = a² + 2ab + b²; do not drop the middle term 2ab.'
+          },
+          {
+            label: 'B',
+            html: '<span class="math-expr">sin<sup>4</sup><i>x</i> + 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>',
+            hint: ''
+          },
+          {
+            label: 'C',
+            html: '<span class="math-expr">sin<sup>4</sup><i>x</i> − 2 sin<sup>2</sup><i>x</i> cos<sup>2</sup><i>x</i> + cos<sup>4</sup><i>x</i></span>',
+            hint: 'Both terms inside the parentheses are positive, so the middle term is positive.'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-expr">2 sin<sup>2</sup><i>x</i> + 2 cos<sup>2</sup><i>x</i></span>',
+            hint: 'Squaring a binomial multiplies exponents on each squared term, not coefficients.'
+          }
+        ]
+      },
+      {
+        id: 'cp-6',
+        slideIndex: 14,
+        type: 'mc',
+        conceptName: 'Sum of Cubes Factoring',
+        questionHtml: 'Applying the Sum of Cubes formula <span class="math-inline"><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> = (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> − <i>ab</i> + <i>b</i><sup>2</sup>)</span> to <span class="math-inline">sin<sup>3</sup><i>x</i> + cos<sup>3</sup><i>x</i></span> gives which factored form?',
+        confirmText: 'Correct. Grouping sin²x + cos²x = 1 in the second factor completes Proof 6 immediately.',
+        correctIndex: 2,
+        revealReasoning: 'Substituting a = sin x and b = cos x into (a + b)(a² − ab + b²) gives (sin x + cos x)(sin²x − sin x cos x + cos²x).',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-expr">(sin <i>x</i> + cos <i>x</i>)(sin<sup>2</sup><i>x</i> + sin <i>x</i> cos <i>x</i> + cos<sup>2</sup><i>x</i>)</span>',
+            hint: 'Check the middle sign of Sum of Cubes (SOAP: Same, Opposite, Always Positive). The second bracket needs a minus sign.'
+          },
+          {
+            label: 'B',
+            html: '<span class="math-expr">(sin <i>x</i> − cos <i>x</i>)(sin<sup>2</sup><i>x</i> + sin <i>x</i> cos <i>x</i> + cos<sup>2</sup><i>x</i>)</span>',
+            hint: 'That is the Difference of Cubes formula for a³ − b³, not a³ + b³.'
+          },
+          {
+            label: 'C',
+            html: '<span class="math-expr">(sin <i>x</i> + cos <i>x</i>)(sin<sup>2</sup><i>x</i> − sin <i>x</i> cos <i>x</i> + cos<sup>2</sup><i>x</i>)</span>',
+            hint: ''
+          },
+          {
+            label: 'D',
+            html: '<span class="math-expr">(sin <i>x</i> + cos <i>x</i>)<sup>3</sup></span>',
+            hint: '(a + b)³ expands to a³ + 3a²b + 3ab² + b³, not a³ + b³.'
+          }
+        ]
+      },
+      {
+        id: 'cp-7',
+        slideIndex: 16,
+        type: 'short',
+        conceptName: 'Double Angle Evaluation',
+        questionHtml: 'Use <span class="math-inline">sin <i>θ</i> cos <i>θ</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin(2<i>θ</i>)</span> to find the exact value of <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>)</span>. Enter as a fraction (e.g. a/b).',
+        placeholder: 'e.g. 1/4',
+        accepted: ['1/4', '0.25', '.25', '0.250'],
+        confirmText: 'Exactly right. (1/2) · sin(π/6) = (1/2)(1/2) = 1/4, which is why dividing by it produces the factor of 4 in Proof 7.',
+        firstWrongHint: 'Set θ = π/12 so 2θ = π/6. Then compute (1/2) · sin(π/6), remembering sin(π/6) = 1/2. Try again.',
+        revealReasoning: 'Setting θ = π/12 gives (1/2) sin(2 · π/12) = (1/2) sin(π/6) = (1/2)(1/2) = 1/4.'
+      },
+      {
+        id: 'cp-8',
+        slideIndex: 17,
+        type: 'mc',
+        conceptName: 'Reverse Compound Angle Recognition',
+        questionHtml: 'Which compound angle identity collapses the numerator <span class="math-inline">sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>) − cos(<span class="frac"><span class="num">π</span><span class="den">12</span></span>) sin(<span class="frac"><span class="num">π</span><span class="den">12</span></span> − <i>x</i>)</span>, and what does it become?',
+        confirmText: 'That is the key step. Careful bracket distribution turns π/12 − (π/12 − x) cleanly into +x.',
+        correctIndex: 0,
+        revealReasoning: 'Using sin A cos B − cos A sin B = sin(A − B) with A = π/12 and B = π/12 − x yields sin(π/12 − (π/12 − x)) = sin(π/12 − π/12 + x) = sin x.',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-inline">sin(<i>A</i> − <i>B</i>)</span> with <span class="math-inline"><i>A</i> = π/12</span> and <span class="math-inline"><i>B</i> = π/12 − <i>x</i></span>, giving <span class="math-inline">sin(π/12 − (π/12 − <i>x</i>)) = sin <i>x</i></span>',
+            hint: ''
+          },
+          {
+            label: 'B',
+            html: '<span class="math-inline">sin(<i>A</i> − <i>B</i>)</span> with <span class="math-inline"><i>A</i> = π/12</span> and <span class="math-inline"><i>B</i> = π/12 − <i>x</i></span>, giving <span class="math-inline">sin(π/12 − π/12 − <i>x</i>) = sin(−<i>x</i>)</span>',
+            hint: 'Watch the brackets when subtracting B = π/12 − x. Distributing the negative turns −(−x) into +x.'
+          },
+          {
+            label: 'C',
+            html: '<span class="math-inline">cos(<i>A</i> − <i>B</i>)</span> with <span class="math-inline"><i>A</i> = π/12</span> and <span class="math-inline"><i>B</i> = π/12 − <i>x</i></span>, giving <span class="math-inline">cos <i>x</i></span>',
+            hint: 'sin A cos B − cos A sin B is the formula for sin(A − B), not cos(A − B).'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-inline">sin(<i>A</i> + <i>B</i>)</span>, giving <span class="math-inline">sin(π/6 − <i>x</i>)</span>',
+            hint: 'Because there is a minus sign between sin A cos B and cos A sin B, it matches sin(A − B), not sin(A + B).'
+          }
+        ]
+      },
+      {
+        id: 'cp-9',
+        slideIndex: 19,
+        type: 'mc',
+        conceptName: 'Tangent Compound Angle & Pythagorean Link',
+        questionHtml: 'Which pair of identities is required to rewrite <span class="math-inline">LS = tan(<i>x</i> − <i>y</i>) + tan(<i>y</i> − <i>z</i>)</span> into RS?',
+        confirmText: 'Correct. Both signs match the exact formulas needed for Proof 8.',
+        correctIndex: 1,
+        revealReasoning: 'We expand each term with tan(A − B) = (tan A − tan B) / (1 + tan A tan B), then simplify the grouped factor (1 + tan²y) using 1 + tan²y = sec²y.',
+        options: [
+          {
+            label: 'A',
+            html: '<span class="math-expr">tan(<i>A</i> − <i>B</i>) = <span class="frac"><span class="num">tan <i>A</i> − tan <i>B</i></span><span class="den">1 − tan <i>A</i> tan <i>B</i></span></span></span> and <span class="math-inline">1 − tan<sup>2</sup><i>y</i> = sec<sup>2</sup><i>y</i></span>',
+            hint: 'Check both signs: tan(A − B) has a PLUS in the denominator, and the Pythagorean identity is 1 + tan²y = sec²y.'
+          },
+          {
+            label: 'B',
+            html: '<span class="math-expr">tan(<i>A</i> − <i>B</i>) = <span class="frac"><span class="num">tan <i>A</i> − tan <i>B</i></span><span class="den">1 + tan <i>A</i> tan <i>B</i></span></span></span> and <span class="math-inline">1 + tan<sup>2</sup><i>y</i> = sec<sup>2</sup><i>y</i></span>',
+            hint: ''
+          },
+          {
+            label: 'C',
+            html: '<span class="math-expr">tan(<i>A</i> − <i>B</i>) = <span class="frac"><span class="num">tan <i>A</i> + tan <i>B</i></span><span class="den">1 − tan <i>A</i> tan <i>B</i></span></span></span> and <span class="math-inline">1 + tan<sup>2</sup><i>y</i> = csc<sup>2</sup><i>y</i></span>',
+            hint: 'That is the formula for tan(A + B), and 1 + tan²y equals sec²y, not csc²y.'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-inline">tan(<i>A</i> − <i>B</i>) = tan <i>A</i> − tan <i>B</i></span> and <span class="math-inline">sec<sup>2</sup><i>y</i> = 1 / cos<sup>2</sup><i>y</i></span>',
+            hint: 'Tangent does not distribute over subtraction: tan(A − B) ≠ tan A − tan B.'
+          }
+        ]
+      },
+      {
+        id: 'cp-10',
+        slideIndex: 21,
+        type: 'mc',
+        conceptName: 'Proof Validity & Error Analysis',
+        questionHtml: 'What is the fundamental logical error right at Line 1 of this attempted proof?',
+        confirmText: 'Exactly right. Every valid proof must manipulate LS and RS independently without operating across the equals sign.',
+        correctIndex: 1,
+        revealReasoning: 'Dividing both sides by sin²x treats the statement as an already-true equation, which breaks the core rule of proving identities.',
+        options: [
+          {
+            label: 'A',
+            html: 'Dividing by <span class="math-inline">sin<sup>2</sup><i>x</i></span> is never allowed in algebra',
+            hint: 'Even when sin x ≠ 0, there is a specific rule about proving identities that Line 1 breaks.'
+          },
+          {
+            label: 'B',
+            html: 'Operating across the equals sign assumes the identity is already true before proving it',
+            hint: ''
+          },
+          {
+            label: 'C',
+            html: '<span class="math-inline">csc<sup>2</sup><i>x</i></span> is equal to <span class="math-inline">1 / cos<sup>2</sup><i>x</i></span>, not <span class="math-inline">1 / sin<sup>2</sup><i>x</i></span>',
+            hint: 'csc²x = 1 / sin²x is actually correct.'
+          },
+          {
+            label: 'D',
+            html: '<span class="math-inline">sin<sup>4</sup><i>x</i> / sin<sup>2</sup><i>x</i></span> equals <span class="math-inline">sin<sup>6</sup><i>x</i></span>',
+            hint: 'Subtracting exponents gives sin²x, which is algebraically valid.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE TRACKING
+       ========================================================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlideIdx = 0;
+
+    // Checkpoint state keyed by checkpoint ID
+    const cpState = {};
+    function initCheckpointState() {
+      CHECKPOINTS.forEach((cp) => {
+        cpState[cp.id] = {
+          attempted: false,
+          attempts: 0,
+          wrongAttempts: 0,
+          firstAttemptCorrect: false,
+          resolvedCorrect: false,
+          locked: false,
+          conceptName: cp.conceptName
+        };
+      });
+    }
+
+    /* =========================================================================
+       RENDER CHECKPOINTS DYNAMICALLY
+       ========================================================================= */
+    function renderAllCheckpoints() {
+      CHECKPOINTS.forEach((cp, index) => {
+        const container = document.getElementById(cp.id);
+        if (!container) return;
+
+        const cpNumber = index + 1;
+        if (cp.type === 'mc') {
+          let optionsHtml = cp.options.map((opt, oIdx) => `
+            <button
+              type="button"
+              id="${cp.id}-opt-${oIdx}"
+              onclick="handleMcAnswer('${cp.id}', ${oIdx})"
+              class="mc-option w-full text-left p-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-500 text-slate-900 flex items-start gap-3 cursor-pointer"
+            >
+              <span class="mono text-xs font-bold px-2 py-1 rounded-md bg-slate-100 text-slate-800 shrink-0 mt-0.5">${opt.label}</span>
+              <span class="text-sm sm:text-base leading-snug">${opt.html}</span>
+            </button>
+          `).join('');
+
+          container.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="mono text-xs font-bold uppercase tracking-wider accent-text">Checkpoint ${cpNumber} of 10 &bull; ${cp.conceptName}</span>
+              <span id="${cp.id}-badge" class="mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Not Attempted</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3.5 leading-relaxed">${cp.questionHtml}</p>
+            <div class="grid grid-cols-1 gap-2.5">${optionsHtml}</div>
+            <div id="${cp.id}-fb" class="hidden mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="mono text-xs font-bold uppercase tracking-wider accent-text">Checkpoint ${cpNumber} of 10 &bull; ${cp.conceptName}</span>
+              <span id="${cp.id}-badge" class="mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Not Attempted</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 mb-3.5 leading-relaxed">${cp.questionHtml}</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input
+                type="text"
+                id="${cp.id}-input"
+                placeholder="${cp.placeholder}"
+                aria-label="Answer for Checkpoint ${cpNumber}"
+                onkeydown="if (event.key === 'Enter') handleShortAnswer('${cp.id}')"
+                class="mono text-sm sm:text-base bg-white text-slate-900 border border-slate-300 focus:border-slate-700 rounded-xl px-4 py-2.5 w-48 sm:w-56"
+              />
+              <button
+                type="button"
+                id="${cp.id}-submit"
+                onclick="handleShortAnswer('${cp.id}')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition"
+              >
+                Check Answer
+              </button>
+            </div>
+            <div id="${cp.id}-fb" class="hidden mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+          `;
+        }
+      });
+    }
+
+    /* =========================================================================
+       CHECKPOINT INTERACTION HANDLERS
+       ========================================================================= */
+    function handleMcAnswer(cpId, selectedIdx) {
+      const cp = CHECKPOINTS.find((item) => item.id === cpId);
+      const st = cpState[cpId];
+      if (!cp || !st || st.locked) return;
+
+      st.attempted = true;
+      st.attempts += 1;
+
+      const fbEl = document.getElementById(`${cpId}-fb`);
+      const badgeEl = document.getElementById(`${cpId}-badge`);
+      const selectedBtn = document.getElementById(`${cpId}-opt-${selectedIdx}`);
+
+      if (selectedIdx === cp.correctIndex) {
+        if (st.attempts === 1) {
+          st.firstAttemptCorrect = true;
+        }
+        st.resolvedCorrect = true;
+        st.locked = true;
+
+        selectedBtn.classList.remove('border-slate-300', 'bg-white');
+        selectedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-1', 'ring-emerald-400');
+
+        fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 flex items-start gap-2.5';
+        fbEl.innerHTML = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0 mt-0.5">&check;</span><span><strong>${cp.confirmText}</strong></span>`;
+
+        badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badgeEl.textContent = st.firstAttemptCorrect ? '✓ First-Attempt Correct' : '✓ Correct on Retry';
+
+        disableMcButtons(cpId);
+      } else {
+        st.wrongAttempts += 1;
+        selectedBtn.classList.remove('border-slate-300', 'bg-white');
+        selectedBtn.classList.add('border-amber-400', 'bg-amber-50');
+        selectedBtn.disabled = true;
+
+        const hintText = cp.options[selectedIdx].hint;
+        if (st.wrongAttempts === 1) {
+          fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-amber-50 border border-amber-300 text-amber-950';
+          fbEl.innerHTML = `<strong class="block mb-1">Re-check this step:</strong> ${hintText} <span class="block mt-1 font-medium text-amber-900">Try selecting another option.</span>`;
+
+          badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badgeEl.textContent = 'Retry Available';
+        } else {
+          // Second wrong attempt: reveal correct answer and reasoning clearly
+          st.locked = true;
+          const correctBtn = document.getElementById(`${cpId}-opt-${cp.correctIndex}`);
+          if (correctBtn) {
+            correctBtn.classList.remove('border-slate-300', 'bg-white');
+            correctBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-1', 'ring-emerald-400');
+          }
+          fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-slate-100 border border-slate-300 text-slate-900';
+          fbEl.innerHTML = `<strong class="block text-rose-800 mb-1">Clarification &amp; Correct Step (${cp.options[cp.correctIndex].label}):</strong> ${hintText} <span class="block mt-1.5 text-slate-800">${cp.revealReasoning}</span>`;
+
+          badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badgeEl.textContent = 'Reviewed';
+
+          disableMcButtons(cpId);
+        }
+      }
+
+      updateCheckpointUI();
+    }
+
+    function disableMcButtons(cpId) {
+      const cp = CHECKPOINTS.find((item) => item.id === cpId);
+      if (!cp) return;
+      cp.options.forEach((_, idx) => {
+        const btn = document.getElementById(`${cpId}-opt-${idx}`);
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.remove('cursor-pointer', 'hover:border-slate-500');
+          btn.classList.add('cursor-default');
+        }
+      });
+    }
+
+    function normalizeShortInput(raw) {
+      return raw
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '');
+    }
+
+    function handleShortAnswer(cpId) {
+      const cp = CHECKPOINTS.find((item) => item.id === cpId);
+      const st = cpState[cpId];
+      if (!cp || !st || st.locked) return;
+
+      const inputEl = document.getElementById(`${cpId}-input`);
+      const submitBtn = document.getElementById(`${cpId}-submit`);
+      const fbEl = document.getElementById(`${cpId}-fb`);
+      const badgeEl = document.getElementById(`${cpId}-badge`);
+
+      const norm = normalizeShortInput(inputEl.value);
+      if (!norm) {
+        fbEl.className = 'mt-3.5 p-3 rounded-xl text-sm bg-amber-50 border border-amber-300 text-amber-950';
+        fbEl.textContent = 'Enter a value before checking.';
+        return;
+      }
+
+      st.attempted = true;
+      st.attempts += 1;
+
+      const isCorrect = cp.accepted.some((ans) => normalizeShortInput(ans) === norm);
+
+      if (isCorrect) {
+        if (st.attempts === 1) {
+          st.firstAttemptCorrect = true;
+        }
+        st.resolvedCorrect = true;
+        st.locked = true;
+
+        inputEl.disabled = true;
+        submitBtn.disabled = true;
+        inputEl.classList.remove('border-slate-300');
+        inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+
+        fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 flex items-start gap-2.5';
+        fbEl.innerHTML = `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0 mt-0.5">&check;</span><span><strong>${cp.confirmText}</strong></span>`;
+
+        badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badgeEl.textContent = st.firstAttemptCorrect ? '✓ First-Attempt Correct' : '✓ Correct on Retry';
+      } else {
+        st.wrongAttempts += 1;
+        if (st.wrongAttempts === 1) {
+          inputEl.classList.remove('border-slate-300');
+          inputEl.classList.add('border-amber-400', 'bg-amber-50');
+          fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-amber-50 border border-amber-300 text-amber-950';
+          fbEl.innerHTML = `<strong class="block mb-1">Hint before retrying:</strong> ${cp.firstWrongHint}`;
+
+          badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badgeEl.textContent = 'Retry Available';
+        } else {
+          st.locked = true;
+          inputEl.disabled = true;
+          submitBtn.disabled = true;
+          fbEl.className = 'mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed bg-slate-100 border border-slate-300 text-slate-900';
+          fbEl.innerHTML = `<strong class="block text-rose-800 mb-1">Correct Answer (${cp.accepted[0]}):</strong> ${cp.revealReasoning}`;
+
+          badgeEl.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badgeEl.textContent = 'Reviewed';
+        }
+      }
+
+      updateCheckpointUI();
+    }
+
+    function updateCheckpointUI() {
+      const states = Object.values(cpState);
+      const attemptedCount = states.filter((s) => s.attempted).length;
+      const firstAttemptCount = states.filter((s) => s.firstAttemptCorrect).length;
+      const resolvedCount = states.filter((s) => s.resolvedCorrect).length;
+      const pct = Math.round((firstAttemptCount / CHECKPOINTS.length) * 100);
+
+      const pill = document.getElementById('checkpointPill');
+      if (pill) {
+        pill.textContent = `Checkpoints: ${attemptedCount} / ${CHECKPOINTS.length}`;
+      }
+
+      const sumAttempted = document.getElementById('sumAttempted');
+      const sumFirst = document.getElementById('sumFirstAttempt');
+      const sumResolved = document.getElementById('sumResolved');
+      const grid = document.getElementById('conceptStatusGrid');
+
+      if (sumAttempted) sumAttempted.textContent = `${attemptedCount} / ${CHECKPOINTS.length}`;
+      if (sumFirst) sumFirst.textContent = `${firstAttemptCount} / ${CHECKPOINTS.length} (${pct}%)`;
+      if (sumResolved) sumResolved.textContent = `${resolvedCount} / ${CHECKPOINTS.length}`;
+
+      if (grid) {
+        grid.innerHTML = CHECKPOINTS.map((cp, idx) => {
+          const st = cpState[cp.id];
+          let statusHtml = '';
+          let cardClass = '';
+          if (!st.attempted) {
+            cardClass = 'bg-slate-50 border-slate-200 text-slate-700';
+            statusHtml = '<span class="mono text-xs font-semibold text-slate-500">○ Not Attempted</span>';
+          } else if (st.firstAttemptCorrect) {
+            cardClass = 'bg-emerald-50 border-emerald-200 text-emerald-950';
+            statusHtml = '<span class="mono text-xs font-bold text-emerald-800">✓ Strong</span>';
+          } else {
+            cardClass = 'bg-amber-50 border-amber-200 text-amber-950';
+            statusHtml = '<span class="mono text-xs font-bold text-amber-800">△ Review Recommended</span>';
+          }
+
+          return `
+            <button type="button" onclick="goToSlide(${cp.slideIndex})" class="text-left rounded-xl p-3.5 border ${cardClass} flex items-center justify-between gap-2 hover:opacity-90 transition cursor-pointer">
+              <div class="min-w-0">
+                <div class="mono text-[11px] opacity-75">Checkpoint ${idx + 1} &bull; Page ${cp.slideIndex + 1}</div>
+                <div class="text-sm font-bold truncate">${cp.conceptName}</div>
+              </div>
+              <div class="shrink-0">${statusHtml}</div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function resetAllCheckpoints() {
+      initCheckpointState();
+      renderAllCheckpoints();
+      updateCheckpointUI();
+    }
+
+    /* =========================================================================
+       PROGRESSIVE PROOF STEP CONTROLS
+       ========================================================================= */
+    function updateStepCounter(proofId) {
+      const container = document.getElementById(proofId);
+      const counter = document.getElementById(`counter-${proofId}`);
+      if (!container || !counter) return;
+      const steps = container.querySelectorAll('.proof-step');
+      const revealed = container.querySelectorAll('.proof-step.revealed');
+      counter.textContent = `Steps: ${revealed.length} / ${steps.length}`;
+    }
+
+    function revealNextStep(proofId) {
+      const container = document.getElementById(proofId);
+      if (!container) return;
+      const steps = Array.from(container.querySelectorAll('.proof-step'));
+      const nextHidden = steps.find((step) => !step.classList.contains('revealed'));
+      if (nextHidden) {
+        nextHidden.classList.add('revealed');
+      }
+      updateStepCounter(proofId);
+    }
+
+    function showAllSteps(proofId) {
+      const container = document.getElementById(proofId);
+      if (!container) return;
+      container.querySelectorAll('.proof-step').forEach((step) => step.classList.add('revealed'));
+      updateStepCounter(proofId);
+    }
+
+    function resetSteps(proofId) {
+      const container = document.getElementById(proofId);
+      if (!container) return;
+      const steps = Array.from(container.querySelectorAll('.proof-step'));
+      steps.forEach((step, idx) => {
+        if (idx === 0) {
+          step.classList.add('revealed');
+        } else {
+          step.classList.remove('revealed');
+        }
+      });
+      updateStepCounter(proofId);
+    }
+
+    function toggleAlt(altId, btnEl) {
+      const panel = document.getElementById(altId);
+      if (!panel) return;
+      const nowHidden = panel.classList.toggle('hidden');
+      if (btnEl) {
+        btnEl.textContent = nowHidden ? 'Show Alternative Method' : 'Hide Alternative Method';
+      }
+    }
+
+    function toggleTrap(trapId, btnEl) {
+      const panel = document.getElementById(trapId);
+      if (!panel) return;
+      const isHidden = panel.classList.toggle('hidden');
+      const lbl = btnEl ? btnEl.querySelector('.trap-label') : null;
+      if (lbl) {
+        lbl.textContent = isHidden ? 'View Correct Fix' : 'Hide Fix';
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & THEME SWITCHER (25 UNIQUE THEMES)
+       ========================================================================= */
+    const selectEl = document.getElementById('slideSelect');
+    const titleEl = document.getElementById('topSlideTitle');
+    const pageIndEl = document.getElementById('pageIndicator');
+    const barEl = document.getElementById('topProgressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function populateSlideSelect() {
+      selectEl.innerHTML = slides.map((s, idx) => {
+        const title = s.getAttribute('data-title') || `Slide ${idx + 1}`;
+        return `<option value="${idx}">Page ${idx + 1}: ${title}</option>`;
+      }).join('');
+      selectEl.addEventListener('change', (e) => {
+        goToSlide(Number(e.target.value));
+      });
+    }
+
+    function applySlideTheme(slideEl) {
+      const root = document.documentElement;
+      const bg = slideEl.getAttribute('data-bg') || '#f8fafc';
+      const card = slideEl.getAttribute('data-card') || '#ffffff';
+      const accent = slideEl.getAttribute('data-accent') || '#1d4ed8';
+      const accentSoft = slideEl.getAttribute('data-accent-soft') || 'rgba(29,78,216,0.1)';
+      const border = slideEl.getAttribute('data-border') || '#cbd5e1';
+      const text = slideEl.getAttribute('data-text') || '#0f172a';
+      const muted = slideEl.getAttribute('data-muted') || '#475569';
+
+      root.style.setProperty('--page-bg', bg);
+      root.style.setProperty('--card-bg', card);
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--accent-soft', accentSoft);
+      root.style.setProperty('--border-tone', border);
+      root.style.setProperty('--text-main', text);
+      root.style.setProperty('--text-muted', muted);
+      barEl.style.backgroundColor = accent;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentSlideIdx].classList.remove('active');
+      currentSlideIdx = index;
+      const activeSlide = slides[currentSlideIdx];
+      activeSlide.classList.add('active');
+
+      applySlideTheme(activeSlide);
+
+      const title = activeSlide.getAttribute('data-title') || `Page ${currentSlideIdx + 1}`;
+      titleEl.textContent = title;
+      selectEl.value = String(currentSlideIdx);
+      pageIndEl.textContent = `Page ${currentSlideIdx + 1} / ${totalSlides}`;
+      barEl.style.width = `${((currentSlideIdx + 1) / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlideIdx === 0;
+      nextBtn.disabled = currentSlideIdx === totalSlides - 1;
+
+      if (currentSlideIdx === totalSlides - 1) {
+        updateCheckpointUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlideIdx + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlideIdx - 1);
+    }
+
+    // Keyboard arrow navigation (disabled inside text inputs / selects)
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target ? e.target.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* =========================================================================
+       BOOT APPLICATION
+       ========================================================================= */
+    (function init() {
+      try {
+        initCheckpointState();
+        renderAllCheckpoints();
+        populateSlideSelect();
+        updateCheckpointUI();
+        goToSlide(0);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
