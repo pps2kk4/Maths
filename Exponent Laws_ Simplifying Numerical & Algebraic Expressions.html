@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exponent Laws: Simplifying Numerical &amp; Algebraic Expressions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --border-tone: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Academic Serif Mathematical Formatting (No <math> tags) */
+    .math-expr {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.14em;
+      vertical-align: middle;
+    }
+
+    .math-display {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.4rem;
+      line-height: 1.55;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.18em;
+    }
+
+    .math-inline {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.08em;
+      white-space: nowrap;
+    }
+
+    .math-expr i, .math-display i, .math-inline i {
+      font-style: italic;
+      padding-right: 0.04em;
+    }
+
+    .math-expr sup, .math-display sup, .math-inline sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.46em;
+      margin-left: 0.02em;
+    }
+
+    /* Stacked CSS Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.18;
+      text-align: center;
+      font-size: 0.94em;
+    }
+
+    .frac .num {
+      display: block;
+      padding: 0 0.28em 0.14em 0.28em;
+      border-bottom: 1.5px solid currentColor;
+      width: 100%;
+    }
+
+    .frac .den {
+      display: block;
+      padding: 0.14em 0.28em 0 0.28em;
+      width: 100%;
+    }
+
+    /* Tall grouping parentheses for fractions */
+    .paren-tall {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-size: 1.9em;
+      font-weight: 400;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Slide Transitions */
+    .slide {
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Progressive Step Reveal */
+    .proof-step {
+      display: none;
+    }
+
+    .proof-step.revealed {
+      display: flex;
+      animation: stepIn 0.22s ease-out;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateX(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Theme-bound utility classes */
+    .slide-card {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-tone);
+      color: var(--text-main);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+    }
+
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+    }
+
+    .accent-border {
+      border-color: var(--accent);
+    }
+
+    .mc-option {
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md text-slate-100 border-b border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+          Exponent Laws
+        </span>
+        <h1 id="topSlideTitle" class="text-sm sm:text-base font-bold text-white truncate">
+          Title &amp; Session Plan
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="slideSelect" class="sr-only">Jump to slide</label>
+        <select id="slideSelect" aria-label="Jump to slide" class="bg-slate-900 border border-slate-700 text-slate-100 text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1.5 max-w-[180px] sm:max-w-[260px] cursor-pointer"></select>
+        <span id="slideCounter" class="mono text-xs sm:text-sm font-semibold text-sky-300 bg-slate-900 border border-slate-700 px-2.5 py-1.5 rounded-lg shrink-0">
+          Slide 1 / 26
+        </span>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-slate-800">
+      <div id="topProgressBar" class="h-full transition-all duration-300" style="width: 3.85%; background-color: #1d4ed8;"></div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-24 flex flex-col justify-center">
+    <div id="slidesRoot" class="w-full">
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 1: Editorial Ivory (#fafaf9) | Deep Cobalt (#1e3a8a)          -->
+      <!-- =================================================================== -->
+      <section class="slide active" data-slide="1" data-title="Title &amp; Roadmap" data-bg="#fafaf9" data-card="#ffffff" data-accent="#1e3a8a" data-accent-soft="rgba(30,58,138,0.08)" data-border="#d6d3d1" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-10 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="mono text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full accent-soft-bg accent-text">
+              High School Algebra &bull; Exponent Laws
+            </span>
+            <span class="mono text-xs text-slate-500">26 Slides &bull; 10 Worked Problems &bull; 10 Checkpoints</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 mb-3 leading-tight">
+            Exponent Laws: Simplifying Numerical &amp; Algebraic Expressions
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-3xl leading-relaxed">
+            A structured session covering core laws, change of base, negative exponents, algebraic exponents, and factoring sums.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div class="rounded-xl p-5 bg-stone-50 border border-stone-200">
+              <div class="mono text-xs font-bold accent-text mb-1">STAGE 1 &bull; SLIDES 2–5</div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Core Laws &amp; Rules</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">The five core laws, zero and negative exponents, reciprocal rules, and structural error prevention.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-stone-50 border border-stone-200">
+              <div class="mono text-xs font-bold accent-text mb-1">STAGE 2 &bull; SLIDES 6–10</div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Numerical &amp; Change-of-Base Reduction</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Same-base quotients, multi-factor variable quotients, and rewriting composite bases such as 216 = 6<sup>3</sup>.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-stone-50 border border-stone-200">
+              <div class="mono text-xs font-bold accent-text mb-1">STAGE 3 &bull; SLIDES 13–20 &amp; 23–24</div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Multi-Variable &amp; Negative Exponents</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Negative coefficients, negative outer exponents, three-variable rational powers, and multiplying rational factors.</p>
+            </div>
+            <div class="rounded-xl p-5 bg-stone-50 border border-stone-200">
+              <div class="mono text-xs font-bold accent-text mb-1">STAGE 4 &bull; SLIDES 11–12 &amp; 21–22</div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Algebraic Exponents &amp; Factoring Sums</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Variable expressions in exponents with protective parentheses, plus factoring GCFs when terms are added.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-200">
+            <p class="text-sm text-slate-600">Navigate using the arrow keys, jump menu, or Next button.</p>
+            <button type="button" onclick="goToSlide(1)" class="px-5 py-2.5 rounded-xl font-bold text-sm text-white accent-bg hover:opacity-90 transition cursor-pointer">
+              Begin Session &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 2: Crisp Sky Porcelain (#f0f9ff) | Ocean Blue (#0369a1)       -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="2" data-title="The Five Core Exponent Laws" data-bg="#f0f9ff" data-card="#ffffff" data-accent="#0369a1" data-accent-soft="rgba(3,105,161,0.09)" data-border="#bae6fd" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Stage 1 &bull; Core Laws</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">The Five Core Exponent Laws</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-5">These five laws apply whenever bases are multiplied, divided, or raised to a power (for permissible non-zero denominators).</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200">
+              <div class="mono text-xs font-bold text-sky-800 mb-1">1. PRODUCT LAW</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><i>a</i><sup><i>m</i></sup> · <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup></div>
+              <div class="text-sm text-slate-600">Example: <span class="math-inline">2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup> = 128</span></div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200">
+              <div class="mono text-xs font-bold text-sky-800 mb-1">2. QUOTIENT LAW</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><span class="frac"><span class="num"><i>a</i><sup><i>m</i></sup></span><span class="den"><i>a</i><sup><i>n</i></sup></span></span> = <i>a</i><sup><i>m</i> − <i>n</i></sup> &nbsp;<span class="text-sm font-normal text-slate-600">(<i>a</i> ≠ 0)</span></div>
+              <div class="text-sm text-slate-600">Example: <span class="math-inline"><span class="frac"><span class="num"><i>x</i><sup>8</sup></span><span class="den"><i>x</i><sup>3</sup></span></span> = <i>x</i><sup>5</sup></span></div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200">
+              <div class="mono text-xs font-bold text-sky-800 mb-1">3. POWER OF A POWER</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5">(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>a</i><sup><i>mn</i></sup></div>
+              <div class="text-sm text-slate-600">Example: <span class="math-inline">(5<sup>2</sup>)<sup>4</sup> = 5<sup>8</sup></span></div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200">
+              <div class="mono text-xs font-bold text-sky-800 mb-1">4. POWER OF A PRODUCT</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5">(<i>ab</i>)<sup><i>n</i></sup> = <i>a</i><sup><i>n</i></sup> <i>b</i><sup><i>n</i></sup></div>
+              <div class="text-sm text-slate-600">Example: <span class="math-inline">(3<i>x</i>)<sup>2</sup> = 3<sup>2</sup><i>x</i><sup>2</sup> = 9<i>x</i><sup>2</sup></span></div>
+            </div>
+
+            <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200 md:col-span-2">
+              <div class="mono text-xs font-bold text-sky-800 mb-1">5. POWER OF A QUOTIENT</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>a</i></span><span class="den"><i>b</i></span></span><span class="paren-tall">)</span><sup><i>n</i></sup> = <span class="frac"><span class="num"><i>a</i><sup><i>n</i></sup></span><span class="den"><i>b</i><sup><i>n</i></sup></span></span> &nbsp;<span class="text-sm font-normal text-slate-600">(<i>b</i> ≠ 0)</span></div>
+              <div class="text-sm text-slate-600">Example: <span class="math-inline"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>y</i></span><span class="den">2</span></span><span class="paren-tall">)</span><sup>3</sup> = <span class="frac"><span class="num"><i>y</i><sup>3</sup></span><span class="den">8</span></span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 3: Soft Mint (#f0fdf4) | Forest Emerald (#047857)             -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="3" data-title="Zero, Negative &amp; Reciprocal Rules" data-bg="#f0fdf4" data-card="#ffffff" data-accent="#047857" data-accent-soft="rgba(4,120,87,0.09)" data-border="#a7f3d0" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Stage 1 &bull; Special Exponents</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Zero, Negative, and Reciprocal Exponent Rules</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-5">Negative exponents indicate reciprocals, not negative numbers.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="rounded-xl p-5 bg-emerald-50/70 border border-emerald-200">
+              <div class="mono text-xs font-bold text-emerald-800 mb-1">ZERO EXPONENT</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><i>a</i><sup>0</sup> = 1 &nbsp;<span class="text-sm font-normal text-slate-600">(<i>a</i> ≠ 0)</span></div>
+              <p class="text-sm text-slate-600">Example: <span class="math-inline">(7<i>x</i><sup>2</sup>)<sup>0</sup> = 1</span> for <span class="math-inline"><i>x</i> ≠ 0</span>.</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/70 border border-emerald-200">
+              <div class="mono text-xs font-bold text-emerald-800 mb-1">NEGATIVE EXPONENT</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><i>a</i><sup>−<i>n</i></sup> = <span class="frac"><span class="num">1</span><span class="den"><i>a</i><sup><i>n</i></sup></span></span> &nbsp;<span class="text-sm font-normal text-slate-600">(<i>a</i> ≠ 0)</span></div>
+              <p class="text-sm text-slate-600">Example: <span class="math-inline">6<sup>−2</sup> = <span class="frac"><span class="num">1</span><span class="den">6<sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">36</span></span></span></p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/70 border border-emerald-200">
+              <div class="mono text-xs font-bold text-emerald-800 mb-1">NEGATIVE IN DENOMINATOR</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><span class="frac"><span class="num">1</span><span class="den"><i>a</i><sup>−<i>n</i></sup></span></span> = <i>a</i><sup><i>n</i></sup> &nbsp;<span class="text-sm font-normal text-slate-600">(<i>a</i> ≠ 0)</span></div>
+              <p class="text-sm text-slate-600">Example: <span class="math-inline"><span class="frac"><span class="num">1</span><span class="den"><i>t</i><sup>−3</sup></span></span> = <i>t</i><sup>3</sup></span></p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-emerald-50/70 border border-emerald-200">
+              <div class="mono text-xs font-bold text-emerald-800 mb-1">RECIPROCAL FRACTION RULE</div>
+              <div class="math-expr text-slate-950 font-semibold mb-1.5"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>a</i></span><span class="den"><i>b</i></span></span><span class="paren-tall">)</span><sup>−<i>n</i></sup> = <span class="paren-tall">(</span><span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span><span class="paren-tall">)</span><sup><i>n</i></sup></div>
+              <p class="text-sm text-slate-600">Example: <span class="math-inline"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i><sup>2</sup></span><span class="den"><i>t</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>−1</sup> = <span class="frac"><span class="num"><i>t</i><sup>3</sup></span><span class="den"><i>s</i><sup>2</sup></span></span></span></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 accent-soft-bg border border-emerald-300 text-sm sm:text-base text-slate-800">
+            <strong class="text-emerald-900">Standard Final-Answer Convention:</strong> Unless a question states otherwise, always rewrite simplified answers using <strong>positive exponents only</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 4: Warm Amber Linen (#fffbeb) | Terracotta (#b45309)          -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="4" data-title="Three Structural Rules" data-bg="#fffbeb" data-card="#ffffff" data-accent="#b45309" data-accent-soft="rgba(180,83,9,0.09)" data-border="#fde68a" data-text="#0f172a" data-muted="#57534e">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Stage 1 &bull; Precision Rules</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-5">Three Structural Rules That Prevent Mistakes</h2>
+
+          <div class="space-y-4">
+            <div class="rounded-xl p-5 bg-amber-50/75 border border-amber-200">
+              <div class="mono text-xs font-bold text-amber-900 mb-1.5">RULE 1 &bull; NEGATIVE SIGNS INSIDE VS. OUTSIDE PARENTHESES</div>
+              <div class="flex flex-wrap gap-4 text-slate-950 font-semibold mb-2">
+                <span class="math-expr bg-white px-3 py-1 rounded-lg border border-amber-200">(−3)<sup>3</sup> = −27</span>
+                <span class="math-expr bg-white px-3 py-1 rounded-lg border border-amber-200">(−3)<sup>2</sup> = 9</span>
+                <span class="math-expr bg-white px-3 py-1 rounded-lg border border-amber-200">−3<sup>2</sup> = −(3<sup>2</sup>) = −9</span>
+              </div>
+              <p class="text-sm text-slate-700">An exponent applies only to what is directly beneath it. Parentheses include the negative sign in the base; without them, the negative sign stays outside.</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-amber-50/75 border border-amber-200">
+              <div class="mono text-xs font-bold text-amber-900 mb-1.5">RULE 2 &bull; MATCH BASES BEFORE APPLYING LAWS</div>
+              <p class="text-sm sm:text-base text-slate-700">
+                You cannot add or subtract exponents on different bases (e.g. <span class="math-inline">216<sup>10</sup></span> and <span class="math-inline">6<sup>32</sup></span>). First rewrite composite numbers as powers of a shared prime or common base: <span class="math-inline font-semibold text-amber-950">216 = 6<sup>3</sup></span>.
+              </p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-amber-50/75 border border-amber-200">
+              <div class="mono text-xs font-bold text-amber-900 mb-1.5">RULE 3 &bull; PRODUCTS &amp; QUOTIENTS ONLY — NEVER CANCEL ACROSS + OR −</div>
+              <p class="text-sm sm:text-base text-slate-700">
+                Exponent laws do not distribute over addition or subtraction. When a numerator or denominator contains a sum such as <span class="math-inline"><i>a</i><sup>10</sup> + <i>a</i><sup>9</sup></span>, <strong>factor out the greatest common factor first</strong> before cancelling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 5: Pale Lavender (#f5f3ff) | Deep Indigo (#4338ca) | CP 1     -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="5" data-title="Checkpoint 1: Power &amp; Sign" data-bg="#f5f3ff" data-card="#ffffff" data-accent="#4338ca" data-accent-soft="rgba(67,56,202,0.09)" data-border="#c7d2fe" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 1</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Power of a Product &amp; Negative Base Sign</h2>
+          <div id="cp-1" class="rounded-xl p-5 bg-indigo-50/50 border border-indigo-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 6: Glacier Blue (#e0f2fe) | Sapphire (#0284c7) | Problem 1    -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="6" data-title="Problem 1: Same-Base Numerical Quotient" data-bg="#e0f2fe" data-card="#ffffff" data-accent="#0284c7" data-accent-soft="rgba(2,132,199,0.09)" data-border="#7dd3fc" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 2 &bull; Problem 1 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Same-Base Numerical Quotient</h2>
+            </div>
+            <div class="math-display font-semibold text-sky-950 bg-sky-50 border border-sky-200 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num">5<sup>9</sup> × 5<sup>11</sup> × 5<sup>6</sup></span><span class="den">(5<sup>2</sup>)<sup>12</sup></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-100 hover:bg-sky-200 text-sky-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob1" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob1" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900"><span class="frac"><span class="num">5<sup>9 + 11 + 6</sup></span><span class="den">(5<sup>2</sup>)<sup>12</sup></span></span> = <span class="frac"><span class="num">5<sup>26</sup></span><span class="den">(5<sup>2</sup>)<sup>12</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-sky-100 text-sky-900 font-semibold">1. Product Law (Numerator)</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= <span class="frac"><span class="num">5<sup>26</sup></span><span class="den">5<sup>2 × 12</sup></span></span> = <span class="frac"><span class="num">5<sup>26</sup></span><span class="den">5<sup>24</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-sky-100 text-sky-900 font-semibold">2. Power of a Power (Denominator)</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= 5<sup>26 − 24</sup> = 5<sup>2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-sky-100 text-sky-900 font-semibold">3. Quotient Law</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= 25</div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Evaluate Final Integer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 7: Soft Peach (#fff7ed) | Burnt Orange (#c2410c) | Problem 2  -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="7" data-title="Problem 2: Multi-Factor Variable Quotient" data-bg="#fff7ed" data-card="#ffffff" data-accent="#c2410c" data-accent-soft="rgba(194,65,12,0.09)" data-border="#fed7aa" data-text="#0f172a" data-muted="#57534e">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 2 &bull; Problem 2 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Multi-Factor Variable Quotient</h2>
+            </div>
+            <div class="math-display font-semibold text-orange-950 bg-orange-50 border border-orange-200 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num"><i>x</i><sup>3</sup> × <i>x</i><sup>5</sup> × <i>x</i><sup>7</sup></span><span class="den"><i>x</i><sup>4</sup> × <i>x</i><sup>6</sup></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-100 hover:bg-orange-200 text-orange-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob2" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 3</span>
+          </div>
+
+          <div id="prob2" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900"><span class="frac"><span class="num"><i>x</i><sup>3 + 5 + 7</sup></span><span class="den"><i>x</i><sup>4</sup> × <i>x</i><sup>6</sup></span></span> = <span class="frac"><span class="num"><i>x</i><sup>15</sup></span><span class="den"><i>x</i><sup>4</sup> × <i>x</i><sup>6</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-orange-100 text-orange-900 font-semibold">1. Add Exponents in Numerator</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= <span class="frac"><span class="num"><i>x</i><sup>15</sup></span><span class="den"><i>x</i><sup>4 + 6</sup></span></span> = <span class="frac"><span class="num"><i>x</i><sup>15</sup></span><span class="den"><i>x</i><sup>10</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-orange-100 text-orange-900 font-semibold">2. Add Exponents in Denominator</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <i>x</i><sup>15 − 10</sup> = <i>x</i><sup>5</sup> &nbsp;<span class="text-sm font-normal text-slate-600">(<i>x</i> ≠ 0)</span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">3. Quotient Law</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 8: Rose Mist (#fff1f2) | Crimson (#be123c) | Checkpoint 2     -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="8" data-title="Checkpoint 2: Numerical Quotient" data-bg="#fff1f2" data-card="#ffffff" data-accent="#be123c" data-accent-soft="rgba(190,18,60,0.09)" data-border="#fecdd3" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 2</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Evaluating a Same-Base Numerical Quotient</h2>
+          <div id="cp-2" class="rounded-xl p-5 bg-rose-50/50 border border-rose-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 9: Pale Pistachio (#f7fee7) | Moss Green (#3f6212) | Prob 3   -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="9" data-title="Problem 3: Change of Base &amp; Negative Exponent" data-bg="#f7fee7" data-card="#ffffff" data-accent="#3f6212" data-accent-soft="rgba(63,98,18,0.09)" data-border="#d9f99d" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 2 &bull; Problem 3 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Change of Base &amp; Negative Exponent</h2>
+            </div>
+            <div class="math-display font-semibold text-lime-950 bg-lime-50 border border-lime-300 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num">216<sup>10</sup></span><span class="den">6<sup>32</sup></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-lime-100 hover:bg-lime-200 text-lime-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob3')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-prob3', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-lime-400 text-lime-950 hover:bg-lime-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-prob3" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob3" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">216 = 6 × 6 × 6 = 6<sup>3</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-lime-100 text-lime-900 font-semibold">1. Express 216 as Power of 6</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900"><span class="frac"><span class="num">(6<sup>3</sup>)<sup>10</sup></span><span class="den">6<sup>32</sup></span></span> = <span class="frac"><span class="num">6<sup>30</sup></span><span class="den">6<sup>32</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-lime-100 text-lime-900 font-semibold">2. Substitute &amp; Power of a Power</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= 6<sup>30 − 32</sup> = 6<sup>−2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-lime-100 text-lime-900 font-semibold">3. Quotient Law</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <span class="frac"><span class="num">1</span><span class="den">6<sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">36</span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Positive Exponent &amp; Evaluate</span>
+            </div>
+          </div>
+
+          <div id="alt-prob3" class="hidden mt-4 rounded-xl p-4 bg-lime-50 border border-lime-300 text-sm text-slate-800">
+            <p class="mono text-xs font-bold uppercase text-lime-950 mb-1">Alternative Method (Cancel Directly in Denominator)</p>
+            <div class="math-expr"><span class="frac"><span class="num">6<sup>30</sup></span><span class="den">6<sup>32</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">6<sup>32 − 30</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">6<sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="den">36</span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 10: Soft Periwinkle (#eef2ff) | Royal Violet (#4f46e5) | CP 3 -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="10" data-title="Checkpoint 3: Change of Base" data-bg="#eef2ff" data-card="#ffffff" data-accent="#4f46e5" data-accent-soft="rgba(79,70,229,0.09)" data-border="#c7d2fe" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 3</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Change of Base with a Negative Resulting Exponent</h2>
+          <div id="cp-3" class="rounded-xl p-5 bg-indigo-50/50 border border-indigo-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 11: Cool Aqua (#ecfeff) | Deep Cyan (#0e7490) | Problem 4     -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="11" data-title="Problem 4: Variable Expressions in Exponents" data-bg="#ecfeff" data-card="#ffffff" data-accent="#0e7490" data-accent-soft="rgba(14,116,144,0.09)" data-border="#a5f3fc" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 4 &bull; Problem 4 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Variable Expressions in the Exponent</h2>
+            </div>
+            <div class="math-display font-semibold text-cyan-950 bg-cyan-50 border border-cyan-200 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num"><i>a</i><sup><i>n</i> + 2</sup> × <i>a</i><sup><i>n</i> − 2</sup></span><span class="den">(<i>a</i><sup><i>n</i></sup>)<sup><i>n</i> − 2</sup></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-100 hover:bg-cyan-200 text-cyan-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob4')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob4" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob4" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Numerator: <i>a</i><sup>(<i>n</i> + 2) + (<i>n</i> − 2)</sup> = <i>a</i><sup>2<i>n</i></sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-cyan-100 text-cyan-900 font-semibold">1. Product Law (Numerator)</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Denominator: <i>a</i><sup><i>n</i>(<i>n</i> − 2)</sup> = <i>a</i><sup><i>n</i><sup>2</sup> − 2<i>n</i></sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-cyan-100 text-cyan-900 font-semibold">2. Power of a Power (Denominator)</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= <i>a</i><sup>2<i>n</i> − (<i>n</i><sup>2</sup> − 2<i>n</i>)</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-cyan-100 text-cyan-900 font-semibold">3. Quotient Law with Parentheses</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <i>a</i><sup>2<i>n</i> − <i>n</i><sup>2</sup> + 2<i>n</i></sup> = <i>a</i><sup>4<i>n</i> − <i>n</i><sup>2</sup></sup> &nbsp;<span class="text-sm font-normal text-slate-600">(or <i>a</i><sup><i>n</i>(4 − <i>n</i>)</sup>)</span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Distribute Negative &amp; Combine</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 bg-rose-50 border border-rose-300 text-sm text-rose-950">
+            <strong class="mono text-xs uppercase tracking-wider text-rose-800 block mb-1">Warning: Why Parentheses Are Mandatory</strong>
+            Omitting parentheses gives <span class="math-inline">2<i>n</i> − <i>n</i><sup>2</sup> − 2<i>n</i> = −<i>n</i><sup>2</sup></span>, which produces the wrong answer <span class="math-inline font-semibold"><i>a</i><sup>−<i>n</i><sup>2</sup></sup></span> because the negative sign was not distributed to <span class="math-inline">−2<i>n</i></span>.
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 12: Warm Buttercream (#fefce8) | Bronze (#a16207) | CP 4      -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="12" data-title="Checkpoint 4: Algebraic Exponents" data-bg="#fefce8" data-card="#ffffff" data-accent="#a16207" data-accent-soft="rgba(161,98,7,0.09)" data-border="#fde047" data-text="#0f172a" data-muted="#57534e">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 4</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Subtracting Algebraic Exponents with Parentheses</h2>
+          <div id="cp-4" class="rounded-xl p-5 bg-yellow-50/50 border border-yellow-300"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 13: Muted Orchid (#faf5ff) | Rich Plum (#7e22ce) | Problem 5  -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="13" data-title="Problem 5: Negative Coefficient &amp; Product" data-bg="#faf5ff" data-card="#ffffff" data-accent="#7e22ce" data-accent-soft="rgba(126,34,206,0.09)" data-border="#e9d5ff" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 3 &bull; Problem 5 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Negative Coefficient &amp; Power of a Product</h2>
+            </div>
+            <div class="math-display font-semibold text-purple-950 bg-purple-50 border border-purple-200 px-4 py-2 rounded-xl">
+              (−3<i>x</i><sup>2</sup>)<sup>3</sup>(<i>x</i><sup>4</sup><i>y</i>)<sup>2</sup>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-purple-100 hover:bg-purple-200 text-purple-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob5')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob5" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob5" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">(−3<i>x</i><sup>2</sup>)<sup>3</sup> = (−3)<sup>3</sup> · (<i>x</i><sup>2</sup>)<sup>3</sup> = −27<i>x</i><sup>6</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-purple-100 text-purple-900 font-semibold">1. Expand First Factor</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">(<i>x</i><sup>4</sup><i>y</i>)<sup>2</sup> = (<i>x</i><sup>4</sup>)<sup>2</sup> · <i>y</i><sup>2</sup> = <i>x</i><sup>8</sup><i>y</i><sup>2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-purple-100 text-purple-900 font-semibold">2. Expand Second Factor</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= −27 · <i>x</i><sup>6 + 8</sup> · <i>y</i><sup>2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-purple-100 text-purple-900 font-semibold">3. Multiply Like Bases</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= −27<i>x</i><sup>14</sup><i>y</i><sup>2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Final Simplified Form</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 14: Pale Sage (#ecfdf5) | Pine Teal (#065f46) | Checkpoint 5  -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="14" data-title="Checkpoint 5: Negative Coefficients" data-bg="#ecfdf5" data-card="#ffffff" data-accent="#065f46" data-accent-soft="rgba(6,95,70,0.09)" data-border="#a7f3d0" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 5</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Determining the Numerical Coefficient</h2>
+          <div id="cp-5" class="rounded-xl p-5 bg-emerald-50/50 border border-emerald-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 15: Blush Coral (#fef2f2) | Burgundy (#991b1b) | Problem 6    -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="15" data-title="Problem 6: Negative Outside Exponent" data-bg="#fef2f2" data-card="#ffffff" data-accent="#991b1b" data-accent-soft="rgba(153,27,27,0.09)" data-border="#fecaca" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 3 &bull; Problem 6 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Negative Outside Exponent on a Product</h2>
+            </div>
+            <div class="math-display font-semibold text-red-950 bg-red-50 border border-red-200 px-4 py-2 rounded-xl">
+              (<i>x</i><sup>2</sup><i>y</i><sup>3</sup>)<sup>4</sup>(<i>x</i><i>y</i><sup>4</sup>)<sup>−2</sup>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-red-100 hover:bg-red-200 text-red-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob6')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-prob6', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-red-300 text-red-900 hover:bg-red-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-prob6" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob6" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">(<i>x</i><sup>2</sup><i>y</i><sup>3</sup>)<sup>4</sup> = <i>x</i><sup>2 × 4</sup><i>y</i><sup>3 × 4</sup> = <i>x</i><sup>8</sup><i>y</i><sup>12</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-red-100 text-red-900 font-semibold">1. Apply Power 4 to First Bracket</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">(<i>x</i><i>y</i><sup>4</sup>)<sup>−2</sup> = <i>x</i><sup>1 × (−2)</sup><i>y</i><sup>4 × (−2)</sup> = <i>x</i><sup>−2</sup><i>y</i><sup>−8</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-red-100 text-red-900 font-semibold">2. Apply Power −2 to Second Bracket</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= <i>x</i><sup>8 + (−2)</sup><i>y</i><sup>12 + (−8)</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-red-100 text-red-900 font-semibold">3. Combine Exponents per Base</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <i>x</i><sup>6</sup><i>y</i><sup>4</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Final Simplified Form</span>
+            </div>
+          </div>
+
+          <div id="alt-prob6" class="hidden mt-4 rounded-xl p-4 bg-red-50 border border-red-200 text-sm text-slate-800">
+            <p class="mono text-xs font-bold uppercase text-red-900 mb-1">Alternative Method (Move Negative-Exponent Bracket to Denominator First)</p>
+            <div class="math-expr"><span class="frac"><span class="num">(<i>x</i><sup>2</sup><i>y</i><sup>3</sup>)<sup>4</sup></span><span class="den">(<i>x</i><i>y</i><sup>4</sup>)<sup>2</sup></span></span> = <span class="frac"><span class="num"><i>x</i><sup>8</sup><i>y</i><sup>12</sup></span><span class="den"><i>x</i><sup>2</sup><i>y</i><sup>8</sup></span></span> = <i>x</i><sup>8 − 2</sup><i>y</i><sup>12 − 8</sup> = <i>x</i><sup>6</sup><i>y</i><sup>4</sup></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 16: Frost Steel (#f1f5f9) | Navy Slate (#1e3a8a) | CP 6       -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="16" data-title="Checkpoint 6: Negative Outer Exponent" data-bg="#f1f5f9" data-card="#ffffff" data-accent="#1e3a8a" data-accent-soft="rgba(30,58,138,0.09)" data-border="#cbd5e1" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 6</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Multiplying with a Negative Outer Exponent</h2>
+          <div id="cp-6" class="rounded-xl p-5 bg-slate-50 border border-slate-300"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 17: Soft Apricot (#ffedd5) | Rust Copper (#9a3412) | Prob 7   -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="17" data-title="Problem 7: Three-Variable Rational Powers" data-bg="#ffedd5" data-card="#ffffff" data-accent="#9a3412" data-accent-soft="rgba(154,52,18,0.09)" data-border="#fdba74" data-text="#0f172a" data-muted="#57534e">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 3 &bull; Problem 7 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Three-Variable Rational Powers</h2>
+            </div>
+            <div class="math-display font-semibold text-orange-950 bg-orange-50 border border-orange-200 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num">(<i>x</i><i>y</i><sup>2</sup><i>z</i><sup>3</sup>)<sup>3</sup></span><span class="den">(<i>x</i><sup>3</sup><i>y</i><sup>2</sup><i>z</i>)<sup>2</sup></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-100 hover:bg-orange-200 text-orange-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob7')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob7" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob7" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Numerator: (<i>x</i><i>y</i><sup>2</sup><i>z</i><sup>3</sup>)<sup>3</sup> = <i>x</i><sup>3</sup><i>y</i><sup>6</sup><i>z</i><sup>9</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-orange-100 text-orange-900 font-semibold">1. Apply Outer Exponent 3</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Denominator: (<i>x</i><sup>3</sup><i>y</i><sup>2</sup><i>z</i>)<sup>2</sup> = <i>x</i><sup>6</sup><i>y</i><sup>4</sup><i>z</i><sup>2</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-orange-100 text-orange-900 font-semibold">2. Apply Outer Exponent 2</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">= <i>x</i><sup>3 − 6</sup><i>y</i><sup>6 − 4</sup><i>z</i><sup>9 − 2</sup> = <i>x</i><sup>−3</sup><i>y</i><sup>2</sup><i>z</i><sup>7</sup></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-orange-100 text-orange-900 font-semibold">3. Subtract Exponents Base by Base</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <span class="frac"><span class="num"><i>y</i><sup>2</sup><i>z</i><sup>7</sup></span><span class="den"><i>x</i><sup>3</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Positive Exponents Only</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 18: Seafoam Tint (#f0fdfa) | Dark Teal (#115e59) | CP 7       -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="18" data-title="Checkpoint 7: Rational Powers" data-bg="#f0fdfa" data-card="#ffffff" data-accent="#115e59" data-accent-soft="rgba(17,94,89,0.09)" data-border="#99f6e4" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 7</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Simplifying Rational Powers with Positive Exponents</h2>
+          <div id="cp-7" class="rounded-xl p-5 bg-teal-50/50 border border-teal-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 19: Champagne Sand (#fef9c3) | Espresso Gold (#854d0e) | P 8  -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="19" data-title="Problem 8: Multiplying Rational Expressions" data-bg="#fef9c3" data-card="#ffffff" data-accent="#854d0e" data-accent-soft="rgba(133,77,14,0.09)" data-border="#fde047" data-text="#0f172a" data-muted="#57534e">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 3 &bull; Problem 8 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Multiplying Rational Expressions with Powers</h2>
+            </div>
+            <div class="math-display font-semibold text-yellow-950 bg-yellow-50 border border-yellow-300 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num"><i>a</i><sup>4</sup><i>b</i><sup>3</sup></span><span class="den"><i>a</i><i>b</i><sup>2</sup></span></span> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>b</i><sup>2</sup></span><span class="den"><i>a</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>2</sup>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-yellow-100 hover:bg-yellow-200 text-yellow-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob8')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-prob8', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-yellow-400 text-yellow-950 hover:bg-yellow-50 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-prob8" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob8" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">First fraction: <span class="frac"><span class="num"><i>a</i><sup>4</sup><i>b</i><sup>3</sup></span><span class="den"><i>a</i><i>b</i><sup>2</sup></span></span> = <i>a</i><sup>4 − 1</sup><i>b</i><sup>3 − 2</sup> = <i>a</i><sup>3</sup><i>b</i></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-yellow-100 text-yellow-900 font-semibold">1. Simplify First Fraction</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Second fraction: <span class="paren-tall">(</span><span class="frac"><span class="num"><i>b</i><sup>2</sup></span><span class="den"><i>a</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>2</sup> = <span class="frac"><span class="num">(<i>b</i><sup>2</sup>)<sup>2</sup></span><span class="den">(<i>a</i><sup>3</sup>)<sup>2</sup></span></span> = <span class="frac"><span class="num"><i>b</i><sup>4</sup></span><span class="den"><i>a</i><sup>6</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-yellow-100 text-yellow-900 font-semibold">2. Power of a Quotient</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Multiply: <span class="frac"><span class="num"><i>a</i><sup>3</sup><i>b</i> · <i>b</i><sup>4</sup></span><span class="den"><i>a</i><sup>6</sup></span></span> = <span class="frac"><span class="num"><i>a</i><sup>3</sup><i>b</i><sup>5</sup></span><span class="den"><i>a</i><sup>6</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-yellow-100 text-yellow-900 font-semibold">3. Multiply Numerators &amp; Denominators</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <i>a</i><sup>−3</sup><i>b</i><sup>5</sup> = <span class="frac"><span class="num"><i>b</i><sup>5</sup></span><span class="den"><i>a</i><sup>3</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Positive Exponents Only</span>
+            </div>
+          </div>
+
+          <div id="alt-prob8" class="hidden mt-4 rounded-xl p-4 bg-yellow-50 border border-yellow-300 text-sm text-slate-800">
+            <p class="mono text-xs font-bold uppercase text-yellow-950 mb-1">Alternative Method (Expand First, Multiply Across)</p>
+            <div class="math-expr"><span class="frac"><span class="num"><i>a</i><sup>4</sup><i>b</i><sup>3</sup></span><span class="den"><i>a</i><i>b</i><sup>2</sup></span></span> × <span class="frac"><span class="num"><i>b</i><sup>4</sup></span><span class="den"><i>a</i><sup>6</sup></span></span> = <span class="frac"><span class="num"><i>a</i><sup>4</sup><i>b</i><sup>7</sup></span><span class="den"><i>a</i><sup>7</sup><i>b</i><sup>2</sup></span></span> = <i>a</i><sup>4 − 7</sup><i>b</i><sup>7 − 2</sup> = <span class="frac"><span class="num"><i>b</i><sup>5</sup></span><span class="den"><i>a</i><sup>3</sup></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 20: Soft Mauve (#fdf2f8) | Deep Magenta (#9d174d) | CP 8      -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="20" data-title="Checkpoint 8: Product of Rational Powers" data-bg="#fdf2f8" data-card="#ffffff" data-accent="#9d174d" data-accent-soft="rgba(157,23,77,0.09)" data-border="#fbcfe8" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 8</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Tracking the Resulting Exponent of x</h2>
+          <div id="cp-8" class="rounded-xl p-5 bg-pink-50/50 border border-pink-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 21: Rose Quartz (#ffe4e6) | Garnet Red (#9f1239) | Problem 9  -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="21" data-title="Problem 9: Sums in Numerator &amp; Denominator" data-bg="#ffe4e6" data-card="#ffffff" data-accent="#9f1239" data-accent-soft="rgba(159,18,57,0.09)" data-border="#fda4af" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 4 &bull; Problem 9 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Sums in Numerator &amp; Denominator (Factoring Rule)</h2>
+            </div>
+            <div class="math-display font-semibold text-rose-950 bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl">
+              <span class="frac"><span class="num"><i>a</i><sup>10</sup> + <i>a</i><sup>9</sup></span><span class="den"><i>a</i><sup>2</sup> + <i>a</i></span></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob9')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob9')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-100 hover:bg-rose-200 text-rose-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob9')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <span id="counter-prob9" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div id="prob9" class="lg:col-span-2 space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">Numerator: <i>a</i><sup>10</sup> + <i>a</i><sup>9</sup> = <i>a</i><sup>9</sup>(<i>a</i> + 1)</div>
+                <span class="mono text-[11px] px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-semibold">1. Factor GCF a⁹</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900">Denominator: <i>a</i><sup>2</sup> + <i>a</i> = <i>a</i>(<i>a</i> + 1)</div>
+                <span class="mono text-[11px] px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-semibold">2. Factor GCF a</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg border border-slate-200">
+                <div class="math-expr text-slate-900"><span class="frac"><span class="num"><i>a</i><sup>9</sup>(<i>a</i> + 1)</span><span class="den"><i>a</i>(<i>a</i> + 1)</span></span> = <span class="frac"><span class="num"><i>a</i><sup>9</sup></span><span class="den"><i>a</i></span></span> &nbsp;<span class="text-xs text-slate-600">(<i>a</i> ≠ −1, 0)</span></div>
+                <span class="mono text-[11px] px-2.5 py-1 rounded bg-rose-100 text-rose-900 font-semibold">3. Cancel (a + 1)</span>
+              </div>
+              <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <div class="math-expr text-emerald-950 font-bold">= <i>a</i><sup>9 − 1</sup> = <i>a</i><sup>8</sup></div>
+                <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Quotient Law</span>
+              </div>
+            </div>
+
+            <!-- Numerical Counterexample Box -->
+            <div class="rounded-xl p-4 bg-rose-50 border border-rose-300 flex flex-col justify-between gap-2 text-sm">
+              <div>
+                <div class="mono text-xs font-bold uppercase text-rose-900 mb-2">Numerical Counterexample (a = 2)</div>
+                <p class="text-slate-800 mb-2"><strong>Why term-by-term division fails:</strong></p>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-200 mb-2">
+                  <div class="text-xs font-bold text-rose-700 uppercase">Invalid Split:</div>
+                  <div class="math-expr text-sm"><span class="frac"><span class="num"><i>a</i><sup>10</sup></span><span class="den"><i>a</i><sup>2</sup></span></span> + <span class="frac"><span class="num"><i>a</i><sup>9</sup></span><span class="den"><i>a</i></span></span> = 2<i>a</i><sup>8</sup> → 2(2<sup>8</sup>) = <strong>512</strong></div>
+                </div>
+                <div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-300">
+                  <div class="text-xs font-bold text-emerald-800 uppercase">Actual Value (a = 2):</div>
+                  <div class="math-expr text-sm"><span class="frac"><span class="num">1024 + 512</span><span class="den">4 + 2</span></span> = <span class="frac"><span class="num">1536</span><span class="den">6</span></span> = <strong>256 = 2<sup>8</sup></strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 22: Mist Turquoise (#cffafe) | Petrol Blue (#155e75) | CP 9   -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="22" data-title="Checkpoint 9: Factoring Before Cancelling" data-bg="#cffafe" data-card="#ffffff" data-accent="#155e75" data-accent-soft="rgba(21,94,117,0.09)" data-border="#67e8f9" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 9</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Factoring Sums in Numerator &amp; Denominator</h2>
+          <div id="cp-9" class="rounded-xl p-5 bg-cyan-50/50 border border-cyan-300"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 23: Warm Sandstone (#f5f5f4) | Slate Umber (#57534e) | P 10   -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="23" data-title="Problem 10: Rational Factors &amp; Negative Exponent" data-bg="#f5f5f4" data-card="#ffffff" data-accent="#57534e" data-accent-soft="rgba(87,83,78,0.1)" data-border="#d6d3d1" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text">Stage 3 &bull; Problem 10 of 10</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Rational Factors with a Negative Outside Exponent</h2>
+            </div>
+            <div class="math-display font-semibold text-stone-950 bg-stone-100 border border-stone-300 px-4 py-2 rounded-xl">
+              <span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>2</sup></span></span><span class="paren-tall">)</span><sup>3</sup> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i><sup>2</sup></span><span class="den"><i>t</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>−1</sup>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="revealNextStep('prob10')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">Reveal Next Step</button>
+            <button type="button" onclick="showAllSteps('prob10')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-200 hover:bg-stone-300 text-stone-950 cursor-pointer transition">Reveal All Steps</button>
+            <button type="button" onclick="resetSteps('prob10')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer transition">Reset Steps</button>
+            <button type="button" onclick="toggleAlt('alt-prob10', this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-stone-400 text-stone-900 hover:bg-stone-100 cursor-pointer transition">Show Alternative Method</button>
+            <span id="counter-prob10" class="mono text-xs font-semibold text-slate-500 ml-auto">Steps: 1 / 4</span>
+          </div>
+
+          <div id="prob10" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="proof-step revealed flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">First factor: <span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>2</sup></span></span><span class="paren-tall">)</span><sup>3</sup> = <span class="frac"><span class="num"><i>s</i><sup>3</sup></span><span class="den"><i>t</i><sup>6</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-stone-200 text-stone-900 font-semibold">1. Apply Cube to First Fraction</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Second factor: <span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i><sup>2</sup></span><span class="den"><i>t</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>−1</sup> = <span class="frac"><span class="num"><i>t</i><sup>3</sup></span><span class="den"><i>s</i><sup>2</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-stone-200 text-stone-900 font-semibold">2. Reciprocal Rule (−1 Exponent)</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-lg border border-slate-200">
+              <div class="math-expr text-slate-900">Multiply: <span class="frac"><span class="num"><i>s</i><sup>3</sup></span><span class="den"><i>t</i><sup>6</sup></span></span> × <span class="frac"><span class="num"><i>t</i><sup>3</sup></span><span class="den"><i>s</i><sup>2</sup></span></span> = <span class="frac"><span class="num"><i>s</i><sup>3</sup><i>t</i><sup>3</sup></span><span class="den"><i>s</i><sup>2</sup><i>t</i><sup>6</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-stone-200 text-stone-900 font-semibold">3. Multiply Fractions</span>
+            </div>
+            <div class="proof-step flex-wrap items-center justify-between gap-2 bg-emerald-50 p-3.5 rounded-lg border border-emerald-300">
+              <div class="math-expr text-emerald-950 font-bold">= <i>s</i><sup>3 − 2</sup><i>t</i><sup>3 − 6</sup> = <i>s</i><i>t</i><sup>−3</sup> = <span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>3</sup></span></span></div>
+              <span class="mono text-[11px] px-2.5 py-1 rounded bg-emerald-200 text-emerald-900 font-semibold">4. Quotient Law &amp; Positive Exponents</span>
+            </div>
+          </div>
+
+          <div id="alt-prob10" class="hidden mt-4 rounded-xl p-4 bg-stone-100 border border-stone-300 text-sm text-slate-800">
+            <p class="mono text-xs font-bold uppercase text-stone-900 mb-1">Alternative Method (Distribute −1 Directly)</p>
+            <div class="math-expr"><span class="frac"><span class="num"><i>s</i><sup>3</sup></span><span class="den"><i>t</i><sup>6</sup></span></span> · <span class="frac"><span class="num"><i>s</i><sup>−2</sup></span><span class="den"><i>t</i><sup>−3</sup></span></span> = <span class="frac"><span class="num"><i>s</i><sup>3 − 2</sup></span><span class="den"><i>t</i><sup>6 − 3</sup></span></span> = <span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>3</sup></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 24: Soft Lilac (#f3e8ff) | Deep Violet (#6d28d9) | CP 10      -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="24" data-title="Checkpoint 10: Reciprocal Rational Factors" data-bg="#f3e8ff" data-card="#ffffff" data-accent="#6d28d9" data-accent-soft="rgba(109,40,217,0.09)" data-border="#d8b4fe" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Interactive Checkpoint 10</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Rational Factors with a Negative Outside Exponent</h2>
+          <div id="cp-10" class="rounded-xl p-5 bg-purple-50/50 border border-purple-200"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 25: Cool Fog (#e2e8f0) | Charcoal Indigo (#312e81)            -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="25" data-title="Master Error-Prevention Table" data-bg="#e2e8f0" data-card="#ffffff" data-accent="#312e81" data-accent-soft="rgba(49,46,129,0.09)" data-border="#94a3b8" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-lg">
+          <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Review &amp; Consolidation</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Master Error-Prevention Table</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-5">Review these five frequent algebraic slips before checking your session summary.</p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-indigo-950 text-white">
+                  <th class="p-3.5 font-bold w-1/2">Common Mistake</th>
+                  <th class="p-3.5 font-bold w-1/2">Correct Method</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5"><span class="text-rose-700 font-semibold">Multiplying exponents instead of adding:</span> <span class="math-inline"><i>x</i><sup>3</sup> · <i>x</i><sup>5</sup> ≠ <i>x</i><sup>15</sup></span></td>
+                  <td class="p-3.5"><span class="text-emerald-800 font-semibold">Add exponents on products:</span> <span class="math-inline"><i>x</i><sup>3</sup> · <i>x</i><sup>5</sup> = <i>x</i><sup>8</sup></span>. Multiply only for <span class="math-inline">(<i>x</i><sup>3</sup>)<sup>5</sup> = <i>x</i><sup>15</sup></span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5"><span class="text-rose-700 font-semibold">Ignoring sign on negative coefficients:</span> <span class="math-inline">(−3<i>x</i><sup>2</sup>)<sup>3</sup> ≠ −9<i>x</i><sup>6</sup></span> or <span class="math-inline">27<i>x</i><sup>6</sup></span></td>
+                  <td class="p-3.5"><span class="text-emerald-800 font-semibold">Raise the signed coefficient to the power:</span> <span class="math-inline">(−3)<sup>3</sup> = −27</span>, giving <span class="math-inline">−27<i>x</i><sup>6</sup></span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5"><span class="text-rose-700 font-semibold">Dropping parentheses when subtracting exponents:</span> <span class="math-inline">2<i>n</i> − <i>n</i><sup>2</sup> − 2<i>n</i> = −<i>n</i><sup>2</sup></span></td>
+                  <td class="p-3.5"><span class="text-emerald-800 font-semibold">Use protective parentheses:</span> <span class="math-inline">2<i>n</i> − (<i>n</i><sup>2</sup> − 2<i>n</i>) = 4<i>n</i> − <i>n</i><sup>2</sup></span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5"><span class="text-rose-700 font-semibold">Canceling terms across addition:</span> <span class="math-inline"><span class="frac"><span class="num"><i>a</i><sup>10</sup> + <i>a</i><sup>9</sup></span><span class="den"><i>a</i><sup>2</sup> + <i>a</i></span></span> ≠ 2<i>a</i><sup>8</sup></span></td>
+                  <td class="p-3.5"><span class="text-emerald-800 font-semibold">Factor GCF first:</span> <span class="math-inline"><span class="frac"><span class="num"><i>a</i><sup>9</sup>(<i>a</i> + 1)</span><span class="den"><i>a</i>(<i>a</i> + 1)</span></span> = <i>a</i><sup>8</sup></span>.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5"><span class="text-rose-700 font-semibold">Leaving negative exponents unsimplified:</span> <span class="math-inline"><i>s</i><i>t</i><sup>−3</sup></span> or <span class="math-inline">6<sup>−2</sup></span></td>
+                  <td class="p-3.5"><span class="text-emerald-800 font-semibold">Convert to positive exponents:</span> <span class="math-inline"><span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>3</sup></span></span></span> and <span class="math-inline"><span class="frac"><span class="num">1</span><span class="den">36</span></span></span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 26: Editorial Pearl (#f8fafc) | Emerald (#059669)             -->
+      <!-- =================================================================== -->
+      <section class="slide" data-slide="26" data-title="Session Progress &amp; Reference Sheet" data-bg="#f8fafc" data-card="#ffffff" data-accent="#059669" data-accent-soft="rgba(5,150,105,0.09)" data-border="#cbd5e1" data-text="#0f172a" data-muted="#475569">
+        <div class="slide-card rounded-2xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <p class="mono text-xs font-bold uppercase tracking-widest accent-text mb-1">Session Complete</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Interactive Progress Report</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleRefSheet(this)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition">
+                Show Complete 10-Problem Reference Sheet
+              </button>
+              <button type="button" onclick="resetAllCheckpoints()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer transition">
+                Reset Checkpoints
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="rounded-xl p-4 bg-slate-50 border border-slate-200">
+              <div class="mono text-xs font-bold uppercase text-slate-500 mb-1">Checkpoints Solved</div>
+              <div id="sumSolved" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0 / 10</div>
+            </div>
+            <div class="rounded-xl p-4 bg-emerald-50 border border-emerald-200">
+              <div class="mono text-xs font-bold uppercase text-emerald-800 mb-1">First-Attempt Accuracy</div>
+              <div id="sumFirstAttempt" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">0%</div>
+            </div>
+            <div class="rounded-xl p-4 bg-amber-50 border border-amber-200">
+              <div class="mono text-xs font-bold uppercase text-amber-800 mb-1">Solved on Retry</div>
+              <div id="sumRetried" class="text-2xl sm:text-3xl font-extrabold text-amber-900">0</div>
+            </div>
+          </div>
+
+          <!-- 10 Visual Status Pills -->
+          <h3 class="mono text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Checkpoint Breakdown (Click any pill to jump)</h3>
+          <div id="checkpointPillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-6"></div>
+
+          <!-- Toggleable Complete 10-Problem Reference Sheet -->
+          <div id="refSheetPanel" class="hidden pt-5 border-t border-slate-200">
+            <h3 class="mono text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">Complete 10-Problem Reference Sheet</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 1</span><span class="math-expr"><span class="frac"><span class="num">5<sup>9</sup> × 5<sup>11</sup> × 5<sup>6</sup></span><span class="den">(5<sup>2</sup>)<sup>12</sup></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= 25</span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 2</span><span class="math-expr"><span class="frac"><span class="num"><i>x</i><sup>3</sup> × <i>x</i><sup>5</sup> × <i>x</i><sup>7</sup></span><span class="den"><i>x</i><sup>4</sup> × <i>x</i><sup>6</sup></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <i>x</i><sup>5</sup></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 3</span><span class="math-expr"><span class="frac"><span class="num">216<sup>10</sup></span><span class="den">6<sup>32</sup></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <span class="frac"><span class="num">1</span><span class="den">36</span></span></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 4</span><span class="math-expr"><span class="frac"><span class="num"><i>a</i><sup><i>n</i>+2</sup> × <i>a</i><sup><i>n</i>−2</sup></span><span class="den">(<i>a</i><sup><i>n</i></sup>)<sup><i>n</i>−2</sup></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <i>a</i><sup>4<i>n</i> − <i>n</i><sup>2</sup></sup></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 5</span><span class="math-expr">(−3<i>x</i><sup>2</sup>)<sup>3</sup>(<i>x</i><sup>4</sup><i>y</i>)<sup>2</sup></span></div>
+                <span class="math-expr font-bold text-emerald-800">= −27<i>x</i><sup>14</sup><i>y</i><sup>2</sup></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 6</span><span class="math-expr">(<i>x</i><sup>2</sup><i>y</i><sup>3</sup>)<sup>4</sup>(<i>x</i><i>y</i><sup>4</sup>)<sup>−2</sup></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <i>x</i><sup>6</sup><i>y</i><sup>4</sup></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 7</span><span class="math-expr"><span class="frac"><span class="num">(<i>x</i><i>y</i><sup>2</sup><i>z</i><sup>3</sup>)<sup>3</sup></span><span class="den">(<i>x</i><sup>3</sup><i>y</i><sup>2</sup><i>z</i>)<sup>2</sup></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <span class="frac"><span class="num"><i>y</i><sup>2</sup><i>z</i><sup>7</sup></span><span class="den"><i>x</i><sup>3</sup></span></span></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 8</span><span class="math-expr"><span class="frac"><span class="num"><i>a</i><sup>4</sup><i>b</i><sup>3</sup></span><span class="den"><i>a</i><i>b</i><sup>2</sup></span></span> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>b</i><sup>2</sup></span><span class="den"><i>a</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>2</sup></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <span class="frac"><span class="num"><i>b</i><sup>5</sup></span><span class="den"><i>a</i><sup>3</sup></span></span></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 9</span><span class="math-expr"><span class="frac"><span class="num"><i>a</i><sup>10</sup> + <i>a</i><sup>9</sup></span><span class="den"><i>a</i><sup>2</sup> + <i>a</i></span></span></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <i>a</i><sup>8</sup></span>
+              </div>
+              <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div><span class="mono text-xs font-bold text-slate-500 block">Problem 10</span><span class="math-expr"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>2</sup></span></span><span class="paren-tall">)</span><sup>3</sup> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>s</i><sup>2</sup></span><span class="den"><i>t</i><sup>3</sup></span></span><span class="paren-tall">)</span><sup>−1</sup></span></div>
+                <span class="math-expr font-bold text-emerald-800">= <span class="frac"><span class="num"><i>s</i></span><span class="den"><i>t</i><sup>3</sup></span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md text-slate-100 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button" onclick="prevSlide()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-white border border-slate-700 cursor-pointer transition">
+        &larr; Previous
+      </button>
+
+      <div class="flex items-center gap-3">
+        <span id="checkpointPill" class="mono text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-emerald-300">
+          Score: 0 / 10
+        </span>
+        <span class="hidden md:inline text-xs text-slate-400">Use &larr; / &rarr; arrow keys to navigate</span>
+      </div>
+
+      <button id="nextBtn" type="button" onclick="nextSlide()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-400 hover:bg-sky-300 disabled:opacity-35 disabled:pointer-events-none text-slate-950 cursor-pointer transition">
+        Next &rarr;
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       DATA MODEL: 10 GRADED CHECKPOINTS
+       ========================================================================= */
+    const CHECKPOINTS = [
+      {
+        id: 'cp-1',
+        slideIndex: 4,
+        type: 'mc',
+        concept: 'Power & Sign',
+        questionHtml: 'Evaluate <span class="math-inline font-semibold">(−2<i>x</i><sup>3</sup>)<sup>2</sup></span>.',
+        correctIndex: 3,
+        confirmText: 'Correct. (−2)² = +4 and (x³)² = x^(3×2) = x⁶, giving 4x⁶.',
+        revealText: 'Apply the outer exponent 2 to both factors: (−2)² = 4 and (x³)² = x⁶, so (−2x³)² = 4x⁶.',
+        options: [
+          { label: 'A', html: '<span class="math-expr">−4<i>x</i><sup>5</sup></span>', hint: 'Two slips here: (−2)² is positive (+4), and for a power of a power you multiply exponents (3 × 2 = 6), not add them.' },
+          { label: 'B', html: '<span class="math-expr">4<i>x</i><sup>5</sup></span>', hint: 'Good sign on (−2)² = 4, but check the exponent: (x³)² multiplies exponents (3 × 2), not adds them.' },
+          { label: 'C', html: '<span class="math-expr">−4<i>x</i><sup>6</sup></span>', hint: 'Good exponent (x⁶), but because −2 is inside the parentheses, (−2)² = (−2)(−2) = +4.' },
+          { label: 'D', html: '<span class="math-expr">4<i>x</i><sup>6</sup></span>', hint: '' }
+        ]
+      },
+      {
+        id: 'cp-2',
+        slideIndex: 7,
+        type: 'short',
+        concept: 'Numerical Quotient',
+        questionHtml: 'Simplify <span class="math-expr font-semibold"><span class="frac"><span class="num">3<sup>4</sup> × 3<sup>7</sup></span><span class="den">(3<sup>3</sup>)<sup>3</sup></span></span></span> and enter the exact simplified integer value.',
+        placeholder: 'e.g. 9',
+        accepted: ['9', '3^2'],
+        preferred: '9',
+        confirmText: 'Correct. 3¹¹ / 3⁹ = 3² = 9.',
+        altNote: 'Correct value (3² = 9). In numerical problems, write the final integer 9.',
+        firstWrongHint: 'Combine the numerator to 3^(4+7) = 3¹¹ and the denominator to 3^(3×3) = 3⁹, then subtract exponents and evaluate.',
+        revealText: '3^(4+7) / 3^(3×3) = 3¹¹ / 3⁹ = 3² = 9.'
+      },
+      {
+        id: 'cp-3',
+        slideIndex: 9,
+        type: 'mc',
+        concept: 'Change of Base',
+        questionHtml: 'Simplify <span class="math-expr font-semibold"><span class="frac"><span class="num">27<sup>4</sup></span><span class="den">3<sup>14</sup></span></span></span>.',
+        correctIndex: 0,
+        confirmText: 'Correct. 27 = 3³, so (3³)⁴ / 3¹⁴ = 3¹² / 3¹⁴ = 3⁻² = 1/9.',
+        revealText: 'Rewrite 27 as 3³. Then (3³)⁴ / 3¹⁴ = 3¹² / 3¹⁴ = 3⁻² = 1 / 3² = 1/9.',
+        options: [
+          { label: 'A', html: '<span class="math-expr"><span class="frac"><span class="num">1</span><span class="den">9</span></span></span>', hint: '' },
+          { label: 'B', html: '<span class="math-expr">9</span>', hint: 'Watch the subtraction order: 12 − 14 = −2, not +2, so 3⁻² = 1/9.' },
+          { label: 'C', html: '<span class="math-expr"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>', hint: 'Check the numerator exponent: 27⁴ = (3³)⁴ = 3¹², so 3¹² / 3¹⁴ leaves 3² in the denominator.' },
+          { label: 'D', html: '<span class="math-expr">3<sup>2</sup></span>', hint: 'The larger exponent (14) is in the denominator, so the result is a fraction less than 1.' }
+        ]
+      },
+      {
+        id: 'cp-4',
+        slideIndex: 11,
+        type: 'mc',
+        concept: 'Algebraic Exponents',
+        questionHtml: 'What is the simplified exponent when evaluating <span class="math-expr font-semibold"><span class="frac"><span class="num"><i>a</i><sup>3<i>k</i></sup></span><span class="den"><i>a</i><sup><i>k</i><sup>2</sup> − <i>k</i></sup></span></span></span>?',
+        correctIndex: 1,
+        confirmText: 'Correct. 3k − (k² − k) = 3k − k² + k = 4k − k².',
+        revealText: 'Using protective parentheses: 3k − (k² − k) = 3k − k² + k = 4k − k².',
+        options: [
+          { label: 'A', html: '<span class="math-expr">2<i>k</i> − <i>k</i><sup>2</sup></span>', hint: 'You subtracted k instead of subtracting (−k). Keep parentheses: 3k − (k² − k) = 3k − k² + k.' },
+          { label: 'B', html: '<span class="math-expr">4<i>k</i> − <i>k</i><sup>2</sup></span>', hint: '' },
+          { label: 'C', html: '<span class="math-expr">3<i>k</i> − <i>k</i><sup>2</sup> − <i>k</i></span>', hint: 'Distribute the negative sign to both terms inside (k² − k), then combine like terms.' },
+          { label: 'D', html: '<span class="math-expr">3<i>k</i><sup>2</sup> − <i>k</i></span>', hint: 'For a quotient, subtract the entire denominator exponent from 3k rather than multiplying.' }
+        ]
+      },
+      {
+        id: 'cp-5',
+        slideIndex: 13,
+        type: 'short',
+        concept: 'Negative Coefficients',
+        questionHtml: 'What is the numerical coefficient when <span class="math-inline font-semibold">(−2<i>a</i><sup>3</sup>)<sup>3</sup>(3<i>a</i>)<sup>2</sup></span> is simplified?',
+        placeholder: 'e.g. -72',
+        accepted: ['-72'],
+        preferred: '-72',
+        confirmText: 'Correct. (−2)³ = −8 and 3² = 9, so (−8)(9) = −72.',
+        firstWrongHint: 'Evaluate each numerical base separately first: (−2)³ = −8 and 3² = 9. Then multiply them.',
+        revealText: '(−2)³ · 3² = (−8)(9) = −72.'
+      },
+      {
+        id: 'cp-6',
+        slideIndex: 15,
+        type: 'mc',
+        concept: 'Negative Outer Exponent',
+        questionHtml: 'Simplify <span class="math-inline font-semibold">(<i>m</i><sup>3</sup><i>n</i><sup>2</sup>)<sup>2</sup>(<i>m</i><sup>2</sup><i>n</i><sup>3</sup>)<sup>−1</sup></span>.',
+        correctIndex: 0,
+        confirmText: 'Correct. m⁶n⁴ · m⁻²n⁻³ = m⁴n¹ = m⁴n.',
+        revealText: 'Expand both brackets: m⁶n⁴ · m⁻²n⁻³ = m^(6−2)n^(4−3) = m⁴n.',
+        options: [
+          { label: 'A', html: '<span class="math-expr"><i>m</i><sup>4</sup><i>n</i></span>', hint: '' },
+          { label: 'B', html: '<span class="math-expr"><i>m</i><sup>8</sup><i>n</i><sup>7</sup></span>', hint: 'The second bracket has a negative outer exponent (−1), so its exponents become −2 and −3.' },
+          { label: 'C', html: '<span class="math-expr"><span class="frac"><span class="num"><i>m</i><sup>4</sup></span><span class="den"><i>n</i></span></span></span>', hint: 'Check the n exponent: 4 + (−3) = +1, so n stays in the numerator.' },
+          { label: 'D', html: '<span class="math-expr"><i>m</i><sup>5</sup><i>n</i></span>', hint: 'For the first bracket, (m³)² = m⁶, not m⁵. Then 6 − 2 = 4.' }
+        ]
+      },
+      {
+        id: 'cp-7',
+        slideIndex: 17,
+        type: 'mc',
+        concept: 'Rational Powers',
+        questionHtml: 'Simplify <span class="math-expr font-semibold"><span class="frac"><span class="num">(<i>p</i><sup>2</sup><i>q</i><sup>4</sup>)<sup>2</sup></span><span class="den"><i>p</i><sup>5</sup><i>q</i><sup>2</sup></span></span></span> with positive exponents only.',
+        correctIndex: 0,
+        confirmText: 'Correct. (p⁴q⁸)/(p⁵q²) = p⁻¹q⁶ = q⁶ / p.',
+        revealText: 'Numerator expands to p⁴q⁸. Subtracting exponents gives p^(4−5)q^(8−2) = p⁻¹q⁶ = q⁶ / p.',
+        options: [
+          { label: 'A', html: '<span class="math-expr"><span class="frac"><span class="num"><i>q</i><sup>6</sup></span><span class="den"><i>p</i></span></span></span>', hint: '' },
+          { label: 'B', html: '<span class="math-expr"><i>p</i><i>q</i><sup>6</sup></span>', hint: 'Check the p exponent: 4 − 5 = −1, so p moves to the denominator.' },
+          { label: 'C', html: '<span class="math-expr"><span class="frac"><span class="num"><i>q</i><sup>2</sup></span><span class="den"><i>p</i></span></span></span>', hint: 'In the numerator, (q⁴)² = q⁸, so 8 − 2 = 6.' },
+          { label: 'D', html: '<span class="math-expr"><span class="frac"><span class="num"><i>q</i><sup>6</sup></span><span class="den"><i>p</i><sup>3</sup></span></span></span>', hint: 'In the numerator, (p²)² = p⁴, so 4 − 5 = −1 (just p¹ in the denominator).' }
+        ]
+      },
+      {
+        id: 'cp-8',
+        slideIndex: 19,
+        type: 'short',
+        concept: 'Product of Rationals',
+        questionHtml: 'When simplifying <span class="math-expr font-semibold"><span class="frac"><span class="num"><i>x</i><sup>5</sup><i>y</i></span><span class="den"><i>x</i><sup>2</sup><i>y</i><sup>3</sup></span></span> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>y</i><sup>2</sup></span><span class="den"><i>x</i></span></span><span class="paren-tall">)</span><sup>2</sup></span>, enter the final exponent of <i>x</i>.',
+        placeholder: 'Enter integer',
+        accepted: ['1', '+1'],
+        preferred: '1',
+        confirmText: 'Correct. x^(5−2) × x⁻² = x³ × x⁻² = x¹, so the final exponent of x is 1.',
+        firstWrongHint: 'First fraction gives x^(5−2) = x³. The squared fraction has x² in the denominator. Subtract 3 − 2.',
+        revealText: 'First fraction reduces to x³y⁻², and the second fraction is y⁴/x². Combining x gives x³ / x² = x¹, so the exponent is 1.'
+      },
+      {
+        id: 'cp-9',
+        slideIndex: 21,
+        type: 'mc',
+        concept: 'Factoring Sums',
+        questionHtml: 'Simplify <span class="math-expr font-semibold"><span class="frac"><span class="num"><i>x</i><sup>7</sup> + <i>x</i><sup>5</sup></span><span class="den"><i>x</i><sup>3</sup> + <i>x</i></span></span></span>.',
+        correctIndex: 1,
+        confirmText: 'Correct. x⁵(x² + 1) / (x(x² + 1)) = x⁵ / x = x⁴.',
+        revealText: 'Factor x⁵ from the numerator and x from the denominator: x⁵(x² + 1) / [x(x² + 1)] = x⁴.',
+        options: [
+          { label: 'A', html: '<span class="math-expr">2<i>x</i><sup>4</sup></span>', hint: 'Do not divide term-by-term across addition. Factor GCFs first so (x² + 1) cancels cleanly.' },
+          { label: 'B', html: '<span class="math-expr"><i>x</i><sup>4</sup></span>', hint: '' },
+          { label: 'C', html: '<span class="math-expr"><i>x</i><sup>6</sup></span>', hint: 'Factor x⁵ from the numerator and x from the denominator, then compute x⁵ / x = x^(5−1).' },
+          { label: 'D', html: '<span class="math-expr"><i>x</i><sup>4</sup> + <i>x</i><sup>4</sup></span>', hint: 'Splitting a fraction across a sum in the denominator is invalid; factor GCFs instead.' }
+        ]
+      },
+      {
+        id: 'cp-10',
+        slideIndex: 23,
+        type: 'mc',
+        concept: 'Reciprocal Factors',
+        questionHtml: 'Simplify <span class="math-expr font-semibold"><span class="paren-tall">(</span><span class="frac"><span class="num"><i>u</i></span><span class="den"><i>v</i><sup>2</sup></span></span><span class="paren-tall">)</span><sup>2</sup> × <span class="paren-tall">(</span><span class="frac"><span class="num"><i>u</i><sup>3</sup></span><span class="den"><i>v</i><sup>5</sup></span></span><span class="paren-tall">)</span><sup>−1</sup></span> with positive exponents only.',
+        correctIndex: 0,
+        confirmText: 'Correct. (u²/v⁴) × (v⁵/u³) = u⁻¹v¹ = v / u.',
+        revealText: 'Square the first fraction to get u²/v⁴ and invert the second to get v⁵/u³. Multiplying yields (u²v⁵)/(u³v⁴) = v / u.',
+        options: [
+          { label: 'A', html: '<span class="math-expr"><span class="frac"><span class="num"><i>v</i></span><span class="den"><i>u</i></span></span></span>', hint: '' },
+          { label: 'B', html: '<span class="math-expr"><span class="frac"><span class="num"><i>u</i></span><span class="den"><i>v</i></span></span></span>', hint: 'Check the signs: u^(2−3) = u⁻¹ (bottom) and v^(5−4) = v¹ (top).' },
+          { label: 'C', html: '<span class="math-expr"><span class="frac"><span class="num"><i>u</i><sup>5</sup></span><span class="den"><i>v</i><sup>9</sup></span></span></span>', hint: 'The −1 exponent inverts the second fraction to v⁵/u³ before multiplying.' },
+          { label: 'D', html: '<span class="math-expr"><span class="frac"><span class="num">1</span><span class="den"><i>u</i><i>v</i></span></span></span>', hint: 'After inverting the second fraction, v⁵ is on top and v⁴ is on the bottom, leaving v¹ on top.' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlideIdx = 0;
+
+    const cpState = {};
+    function initCheckpointState() {
+      CHECKPOINTS.forEach((cp) => {
+        cpState[cp.id] = {
+          attempted: false,
+          attempts: 0,
+          wrongAttempts: 0,
+          firstAttemptCorrect: false,
+          solved: false,
+          locked: false
+        };
+      });
+    }
+
+    /* =========================================================================
+       RENDER CHECKPOINTS
+       ========================================================================= */
+    function renderCheckpoints() {
+      CHECKPOINTS.forEach((cp, idx) => {
+        const box = document.getElementById(cp.id);
+        if (!box) return;
+        const num = idx + 1;
+
+        if (cp.type === 'mc') {
+          const optsHtml = cp.options.map((opt, oIdx) => `
+            <button
+              type="button"
+              id="${cp.id}-opt-${oIdx}"
+              onclick="handleMc('${cp.id}', ${oIdx})"
+              class="mc-option w-full text-left p-3.5 rounded-xl bg-white border border-slate-300 hover:border-slate-500 text-slate-900 flex items-center gap-3 cursor-pointer"
+            >
+              <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 shrink-0">${opt.label}</span>
+              <span class="text-sm sm:text-base">${opt.html}</span>
+            </button>
+          `).join('');
+
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="mono text-xs font-bold uppercase tracking-wider accent-text">Checkpoint ${num} of 10 &bull; ${cp.concept}</span>
+              <span id="${cp.id}-badge" class="mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Pending</span>
+            </div>
+            <p class="text-base sm:text-lg font-semibold text-slate-900 mb-4">${cp.questionHtml}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optsHtml}</div>
+            <div id="${cp.id}-fb" class="hidden mt-4 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="mono text-xs font-bold uppercase tracking-wider accent-text">Checkpoint ${num} of 10 &bull; ${cp.concept}</span>
+              <span id="${cp.id}-badge" class="mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Pending</span>
+            </div>
+            <p class="text-base sm:text-lg font-semibold text-slate-900 mb-4">${cp.questionHtml}</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input
+                type="text"
+                id="${cp.id}-input"
+                placeholder="${cp.placeholder}"
+                aria-label="Answer for Checkpoint ${num}"
+                onkeydown="if (event.key === 'Enter') handleShort('${cp.id}')"
+                class="mono text-sm sm:text-base bg-white text-slate-900 border border-slate-300 focus:border-slate-700 rounded-xl px-4 py-2.5 w-48 sm:w-56"
+              />
+              <button
+                type="button"
+                id="${cp.id}-submit"
+                onclick="handleShort('${cp.id}')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold text-white accent-bg hover:opacity-90 cursor-pointer transition"
+              >
+                Check Answer
+              </button>
+            </div>
+            <div id="${cp.id}-fb" class="hidden mt-4 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+          `;
+        }
+      });
+    }
+
+    function handleMc(cpId, selectedIdx) {
+      const cp = CHECKPOINTS.find((c) => c.id === cpId);
+      const st = cpState[cpId];
+      if (!cp || !st || st.locked) return;
+
+      st.attempted = true;
+      st.attempts += 1;
+
+      const fb = document.getElementById(`${cpId}-fb`);
+      const badge = document.getElementById(`${cpId}-badge`);
+      const btn = document.getElementById(`${cpId}-opt-${selectedIdx}`);
+
+      if (selectedIdx === cp.correctIndex) {
+        if (st.attempts === 1) st.firstAttemptCorrect = true;
+        st.solved = true;
+        st.locked = true;
+
+        btn.classList.remove('border-slate-300', 'bg-white');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-1', 'ring-emerald-400');
+
+        fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 font-medium';
+        fb.textContent = cp.confirmText;
+
+        badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badge.textContent = st.firstAttemptCorrect ? '✓ First Try' : '✓ Solved on Retry';
+        lockMc(cpId);
+      } else {
+        st.wrongAttempts += 1;
+        btn.classList.remove('border-slate-300', 'bg-white');
+        btn.classList.add('border-amber-400', 'bg-amber-50');
+        btn.disabled = true;
+
+        const hint = cp.options[selectedIdx].hint;
+        if (st.wrongAttempts === 1) {
+          fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-amber-50 border border-amber-300 text-amber-950';
+          fb.innerHTML = `<strong>Hint:</strong> ${hint} <span class="block mt-1 font-medium">Try another option.</span>`;
+          badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badge.textContent = 'Retry';
+        } else {
+          st.locked = true;
+          const rightBtn = document.getElementById(`${cpId}-opt-${cp.correctIndex}`);
+          if (rightBtn) {
+            rightBtn.classList.remove('border-slate-300', 'bg-white');
+            rightBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-1', 'ring-emerald-400');
+          }
+          fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-slate-100 border border-slate-300 text-slate-900';
+          fb.innerHTML = `<strong class="text-rose-800">Correct Answer (${cp.options[cp.correctIndex].label}):</strong> ${cp.revealText}`;
+          badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+          badge.textContent = 'Reviewed';
+          lockMc(cpId);
+        }
+      }
+      updateScoreDisplays();
+    }
+
+    function lockMc(cpId) {
+      const cp = CHECKPOINTS.find((c) => c.id === cpId);
+      if (!cp) return;
+      cp.options.forEach((_, idx) => {
+        const el = document.getElementById(`${cpId}-opt-${idx}`);
+        if (el) {
+          el.disabled = true;
+          el.classList.remove('cursor-pointer', 'hover:border-slate-500');
+        }
+      });
+    }
+
+    function normalizeMath(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/−/g, '-');
+    }
+
+    function handleShort(cpId) {
+      const cp = CHECKPOINTS.find((c) => c.id === cpId);
+      const st = cpState[cpId];
+      if (!cp || !st || st.locked) return;
+
+      const input = document.getElementById(`${cpId}-input`);
+      const submit = document.getElementById(`${cpId}-submit`);
+      const fb = document.getElementById(`${cpId}-fb`);
+      const badge = document.getElementById(`${cpId}-badge`);
+
+      const norm = normalizeMath(input.value);
+      if (!norm) {
+        fb.className = 'mt-4 p-3 rounded-xl text-sm bg-amber-50 border border-amber-300 text-amber-950';
+        fb.textContent = 'Enter an answer before checking.';
+        return;
+      }
+
+      st.attempted = true;
+      st.attempts += 1;
+
+      const isMatch = cp.accepted.some((a) => normalizeMath(a) === norm);
+      if (isMatch) {
+        if (st.attempts === 1) st.firstAttemptCorrect = true;
+        st.solved = true;
+        st.locked = true;
+        input.disabled = true;
+        submit.disabled = true;
+        input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+
+        const msg = (cp.altNote && norm !== normalizeMath(cp.preferred)) ? cp.altNote : cp.confirmText;
+        fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 font-medium';
+        fb.textContent = msg;
+
+        badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badge.textContent = st.firstAttemptCorrect ? '✓ First Try' : '✓ Solved on Retry';
+      } else {
+        st.wrongAttempts += 1;
+        if (st.wrongAttempts === 1) {
+          input.classList.add('border-amber-400', 'bg-amber-50');
+          fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-amber-50 border border-amber-300 text-amber-950';
+          fb.innerHTML = `<strong>Hint:</strong> ${cp.firstWrongHint}`;
+          badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+          badge.textContent = 'Retry';
+        } else {
+          st.locked = true;
+          input.disabled = true;
+          submit.disabled = true;
+          fb.className = 'mt-4 p-3.5 rounded-xl text-sm leading-relaxed bg-slate-100 border border-slate-300 text-slate-900';
+          fb.innerHTML = `<strong class="text-rose-800">Correct Answer (${cp.preferred}):</strong> ${cp.revealText}`;
+          badge.className = 'mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+          badge.textContent = 'Reviewed';
+        }
+      }
+      updateScoreDisplays();
+    }
+
+    function updateScoreDisplays() {
+      const vals = Object.values(cpState);
+      const solvedCount = vals.filter((s) => s.solved).length;
+      const firstCount = vals.filter((s) => s.firstAttemptCorrect).length;
+      const retriedCount = vals.filter((s) => s.solved && !s.firstAttemptCorrect).length;
+      const pct = Math.round((firstCount / CHECKPOINTS.length) * 100);
+
+      const pill = document.getElementById('checkpointPill');
+      if (pill) pill.textContent = `Score: ${solvedCount} / ${CHECKPOINTS.length}`;
+
+      const sumSolved = document.getElementById('sumSolved');
+      const sumFirst = document.getElementById('sumFirstAttempt');
+      const sumRetried = document.getElementById('sumRetried');
+      const grid = document.getElementById('checkpointPillsGrid');
+
+      if (sumSolved) sumSolved.textContent = `${solvedCount} / ${CHECKPOINTS.length}`;
+      if (sumFirst) sumFirst.textContent = `${pct}% (${firstCount}/10)`;
+      if (sumRetried) sumRetried.textContent = `${retriedCount}`;
+
+      if (grid) {
+        grid.innerHTML = CHECKPOINTS.map((cp, idx) => {
+          const st = cpState[cp.id];
+          let cls = 'bg-slate-50 border-slate-200 text-slate-700';
+          let status = 'Pending';
+          if (st.firstAttemptCorrect) {
+            cls = 'bg-emerald-50 border-emerald-300 text-emerald-950';
+            status = '✓ First Try';
+          } else if (st.solved) {
+            cls = 'bg-amber-50 border-amber-300 text-amber-950';
+            status = '↻ Retried';
+          } else if (st.attempted) {
+            cls = 'bg-rose-50 border-rose-300 text-rose-950';
+            status = 'Reviewed';
+          }
+          return `
+            <button type="button" onclick="goToSlide(${cp.slideIndex})" class="text-left rounded-xl p-3 border ${cls} hover:opacity-90 transition cursor-pointer">
+              <div class="mono text-[11px] font-bold opacity-75">CP ${idx + 1}</div>
+              <div class="text-xs font-bold truncate mb-1">${cp.concept}</div>
+              <div class="mono text-[11px] font-semibold">${status}</div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function resetAllCheckpoints() {
+      initCheckpointState();
+      renderCheckpoints();
+      updateScoreDisplays();
+    }
+
+    function toggleRefSheet(btn) {
+      const panel = document.getElementById('refSheetPanel');
+      if (!panel) return;
+      const hidden = panel.classList.toggle('hidden');
+      if (btn) {
+        btn.textContent = hidden ? 'Show Complete 10-Problem Reference Sheet' : 'Hide 10-Problem Reference Sheet';
+      }
+    }
+
+    /* =========================================================================
+       PROGRESSIVE STEP CONTROLS
+       ========================================================================= */
+    function updateStepCounter(id) {
+      const box = document.getElementById(id);
+      const counter = document.getElementById(`counter-${id}`);
+      if (!box || !counter) return;
+      const total = box.querySelectorAll('.proof-step').length;
+      const shown = box.querySelectorAll('.proof-step.revealed').length;
+      counter.textContent = `Steps: ${shown} / ${total}`;
+    }
+
+    function revealNextStep(id) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const next = Array.from(box.querySelectorAll('.proof-step')).find((el) => !el.classList.contains('revealed'));
+      if (next) next.classList.add('revealed');
+      updateStepCounter(id);
+    }
+
+    function showAllSteps(id) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.querySelectorAll('.proof-step').forEach((el) => el.classList.add('revealed'));
+      updateStepCounter(id);
+    }
+
+    function resetSteps(id) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.querySelectorAll('.proof-step').forEach((el, idx) => {
+        el.classList.toggle('revealed', idx === 0);
+      });
+      updateStepCounter(id);
+    }
+
+    function toggleAlt(altId, btn) {
+      const panel = document.getElementById(altId);
+      if (!panel) return;
+      const hidden = panel.classList.toggle('hidden');
+      if (btn) btn.textContent = hidden ? 'Show Alternative Method' : 'Hide Alternative Method';
+    }
+
+    /* =========================================================================
+       SLIDE NAVIGATION & PER-SLIDE THEME ENGINE
+       ========================================================================= */
+    const selectEl = document.getElementById('slideSelect');
+    const titleEl = document.getElementById('topSlideTitle');
+    const counterEl = document.getElementById('slideCounter');
+    const barEl = document.getElementById('topProgressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function populateSelect() {
+      selectEl.innerHTML = slides.map((s, idx) => {
+        const t = s.getAttribute('data-title') || `Slide ${idx + 1}`;
+        return `<option value="${idx}">Slide ${idx + 1}: ${t}</option>`;
+      }).join('');
+      selectEl.addEventListener('change', (e) => goToSlide(Number(e.target.value)));
+    }
+
+    function applyTheme(slideEl) {
+      const root = document.documentElement;
+      const bg = slideEl.getAttribute('data-bg') || '#f8fafc';
+      const card = slideEl.getAttribute('data-card') || '#ffffff';
+      const accent = slideEl.getAttribute('data-accent') || '#1d4ed8';
+      const soft = slideEl.getAttribute('data-accent-soft') || 'rgba(29,78,216,0.1)';
+      const border = slideEl.getAttribute('data-border') || '#cbd5e1';
+      const text = slideEl.getAttribute('data-text') || '#0f172a';
+      const muted = slideEl.getAttribute('data-muted') || '#475569';
+
+      root.style.setProperty('--page-bg', bg);
+      root.style.setProperty('--card-bg', card);
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--accent-soft', soft);
+      root.style.setProperty('--border-tone', border);
+      root.style.setProperty('--text-main', text);
+      root.style.setProperty('--text-muted', muted);
+      barEl.style.backgroundColor = accent;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentSlideIdx].classList.remove('active');
+      currentSlideIdx = index;
+      const active = slides[currentSlideIdx];
+      active.classList.add('active');
+
+      applyTheme(active);
+
+      titleEl.textContent = active.getAttribute('data-title') || `Slide ${currentSlideIdx + 1}`;
+      selectEl.value = String(currentSlideIdx);
+      counterEl.textContent = `Slide ${currentSlideIdx + 1} / ${totalSlides}`;
+      barEl.style.width = `${((currentSlideIdx + 1) / totalSlides) * 100}%`;
+      prevBtn.disabled = currentSlideIdx === 0;
+      nextBtn.disabled = currentSlideIdx === totalSlides - 1;
+
+      if (currentSlideIdx === totalSlides - 1) {
+        updateScoreDisplays();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() { goToSlide(currentSlideIdx + 1); }
+    function prevSlide() { goToSlide(currentSlideIdx - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target ? e.target.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* =========================================================================
+       INITIALIZE
+       ========================================================================= */
+    (function init() {
+      try {
+        initCheckpointState();
+        renderCheckpoints();
+        populateSelect();
+        updateScoreDisplays();
+        goToSlide(0);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
